@@ -1,0 +1,1054 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:system-ui,-apple-system,sans-serif;color:var(--color-text-primary,#1a1a18);background:transparent}
+:root{--bg1:var(--color-background-primary,#fff);--bg2:var(--color-background-secondary,#f5f5f3);--bd:var(--color-border-tertiary,#e0dfd8);--bd2:var(--color-border-secondary,#cccbc3);--tx:var(--color-text-primary,#1a1a18);--tx2:var(--color-text-secondary,#5f5e5a);--acc:#185FA5;--pos:#3B6D11;--neg:#A32D2D}
+.card{background:var(--bg1);border:0.5px solid var(--bd);border-radius:12px;padding:1rem 1.25rem;margin-bottom:12px}
+.sec-lbl{font-size:11px;font-weight:500;letter-spacing:.08em;text-transform:uppercase;color:var(--tx2);margin-bottom:8px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.grid4{display:grid;grid-template-columns:repeat(auto-fit,minmax(115px,1fr));gap:8px}
+.stat-card{background:var(--bg2);border-radius:8px;padding:.65rem 1rem;text-align:center}
+.stat-val{font-size:19px;font-weight:500}
+.stat-lbl{font-size:11px;color:var(--tx2);margin-top:2px}
+.stat-d{font-size:11px;font-weight:500;margin-top:3px}
+.pos{color:var(--pos)}.neg{color:var(--neg)}.neu{color:var(--tx2)}
+.tog-row{display:flex;border:0.5px solid var(--bd);border-radius:8px;overflow:hidden;width:fit-content}
+.tog{font-size:12px;padding:4px 10px;border:none;background:var(--bg1);cursor:pointer;color:var(--tx2);transition:all .12s}
+.tog.on{background:var(--acc);color:#fff}
+.eng-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:7px}
+.eng-btn{border:0.5px solid var(--bd);border-radius:8px;padding:7px 9px;background:var(--bg1);cursor:pointer;text-align:left;width:100%;transition:all .12s}
+.eng-btn:hover{background:var(--bg2)}
+.eng-btn.on{border:2px solid var(--acc);background:#E6F1FB}
+.eng-name{font-size:12px;font-weight:500;line-height:1.3}
+.eng-sub{font-size:11px;color:var(--tx2);margin-top:1px}
+.etag{display:inline-block;font-size:10px;padding:1px 5px;border-radius:10px;margin-top:2px;font-weight:500}
+.t-jdm{background:#F5C4B3;color:#4A1B0C}.t-aus{background:#C0DD97;color:#173404}.t-am{background:#B5D4F4;color:#042C53}.t-eu{background:#EEEDFE;color:#26215C}.t-turbo{background:#FAC775;color:#412402}.t-custom{background:#9FE1CB;color:#04342C}
+.cat-tabs{display:flex;flex-wrap:wrap;gap:5px;margin-bottom:10px}
+.ctab{font-size:11px;padding:3px 9px;border-radius:20px;border:0.5px solid var(--bd);background:var(--bg1);cursor:pointer;color:var(--tx2)}
+.ctab.on{background:var(--acc);color:#fff;border-color:var(--acc)}
+.mat-row{display:grid;grid-template-columns:108px 1fr;align-items:center;gap:8px;padding:6px 0;border-bottom:0.5px solid var(--bd)}
+.mat-row:last-child{border-bottom:none}
+.mat-lbl{font-size:12px;color:var(--tx2)}
+.pill{display:inline-flex;font-size:11px;font-weight:500;padding:2px 7px;border-radius:20px;margin-right:3px;margin-bottom:3px;cursor:pointer;border:1px solid transparent;transition:all .1s}
+.pill.on{border-color:var(--acc);box-shadow:0 0 0 2px #185FA540}
+.p-iron{background:#D3D1C7;color:#2C2C2A}.p-alum{background:#B5D4F4;color:#042C53}.p-stl{background:#C0DD97;color:#173404}.p-ti{background:#F4C0D1;color:#4B1528}.p-cf{background:#444441;color:#F1EFE8}.p-fg{background:#FAC775;color:#412402}.p-cer{background:#EEEDFE;color:#26215C}.p-nik{background:#9FE1CB;color:#04342C}.p-rubber{background:#3a3a38;color:#f0efe8}.p-slick{background:#1a1a18;color:#f0efe8}.p-wet{background:#B5D4F4;color:#042C53}.p-semi{background:#888780;color:#fff}
+.sl-row{display:grid;grid-template-columns:110px 1fr 62px;align-items:center;gap:10px;padding:5px 0;border-bottom:0.5px solid var(--bd)}
+.sl-row:last-child{border-bottom:none}
+.sl-lbl{font-size:12px;color:var(--tx2)}
+.sl-val{font-size:12px;font-weight:500;text-align:right}
+.pbar-wrap{position:relative;height:9px;border-radius:5px;background:var(--bg2);margin-top:5px}
+.pbar-s{height:100%;border-radius:5px;background:#888780;transition:width .35s}
+.pbar-m{position:absolute;top:0;height:100%;border-radius:5px;background:var(--acc);transition:width .35s}
+.row-btwn{display:flex;justify-content:space-between;align-items:center;margin-bottom:5px}
+.fi-card{border:0.5px solid var(--bd);border-radius:8px;padding:10px 12px;background:var(--bg2)}
+.fi-badge{font-size:10px;padding:1px 6px;border-radius:10px;font-weight:500}
+.badge-turbo{background:#FAC775;color:#412402}.badge-sc{background:#F4C0D1;color:#4B1528}
+.fi-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:8px;margin-top:8px}
+.add-btn{font-size:11px;padding:3px 9px;border-radius:6px;border:0.5px solid var(--bd2);background:var(--bg1);cursor:pointer;color:var(--tx2)}
+.add-btn:hover{background:var(--bg2)}
+.rem-btn{font-size:11px;padding:3px 7px;border-radius:6px;border:0.5px solid #F09595;background:var(--bg1);cursor:pointer;color:var(--neg)}
+.dyno-legend{display:flex;gap:14px;margin-bottom:8px;font-size:12px;color:var(--tx2);flex-wrap:wrap}
+.fuel-pill{display:inline-flex;font-size:12px;font-weight:500;padding:4px 10px;border-radius:20px;margin-right:5px;margin-bottom:5px;cursor:pointer;border:1px solid transparent;transition:all .1s}
+.fuel-pill.on{border-color:var(--acc);box-shadow:0 0 0 2px #185FA540}
+.fp-91{background:#B5D4F4;color:#042C53}.fp-95{background:#85B7EB;color:#042C53}.fp-98{background:#378ADD;color:#fff}.fp-e85{background:#C0DD97;color:#173404}.fp-e100{background:#3B6D11;color:#fff}.fp-meth{background:#9FE1CB;color:#04342C}.fp-avgas{background:#FAC775;color:#412402}.fp-diesel{background:#D3D1C7;color:#2C2C2A}.fp-lpg{background:#EEEDFE;color:#26215C}
+.config-btn{border:0.5px solid var(--bd);border-radius:8px;padding:6px 10px;background:var(--bg1);cursor:pointer;font-size:12px;text-align:center;transition:all .12s;width:100%}
+.config-btn.on{border:2px solid var(--acc);background:#E6F1FB;color:var(--acc);font-weight:500}
+.reset-btn{font-size:12px;padding:5px 14px;border-radius:8px;border:0.5px solid #F09595;background:var(--bg1);cursor:pointer;color:var(--neg)}
+.drag-bar-wrap{height:14px;border-radius:7px;background:var(--bg2);margin-top:6px;overflow:hidden}
+.drag-bar-fill{height:100%;border-radius:7px;transition:width .6s}
+.gear-row{display:grid;grid-template-columns:55px 1fr 80px 75px;gap:8px;align-items:center;padding:5px 0;border-bottom:0.5px solid var(--bd);font-size:12px}
+.gear-row:last-child{border-bottom:none}
+.ptw-meter{height:12px;border-radius:6px;background:var(--bg2);margin-top:4px;overflow:hidden}
+.ptw-fill{height:100%;border-radius:6px;transition:width .5s}
+.tab-nav{display:flex;border:0.5px solid var(--bd);border-radius:10px;overflow:hidden;margin-bottom:14px;flex-wrap:wrap}
+.tab-btn{flex:1;min-width:70px;font-size:11px;padding:7px 6px;border:none;background:var(--bg1);cursor:pointer;color:var(--tx2);transition:all .12s;border-right:0.5px solid var(--bd)}
+.tab-btn:last-child{border-right:none}
+.tab-btn.on{background:var(--acc);color:#fff}
+.tab-panel{display:none}
+.tab-panel.on{display:block}
+/* Save slots */
+.save-slot{border:0.5px solid var(--bd);border-radius:8px;padding:8px 10px;background:var(--bg2);cursor:pointer;transition:all .12s;position:relative}
+.save-slot:hover{border-color:var(--bd2)}
+.save-slot.filled{border-color:var(--acc)}
+.save-slot.active-slot{border:2px solid var(--acc);background:#E6F1FB}
+.slot-name{font-size:12px;font-weight:500;margin-bottom:2px}
+.slot-sub{font-size:10px;color:var(--tx2)}
+.slot-actions{display:flex;gap:4px;margin-top:6px;flex-wrap:wrap}
+/* Aero card */
+.aero-item{border:0.5px solid var(--bd);border-radius:8px;padding:8px 10px;background:var(--bg1);cursor:pointer;transition:all .12s;text-align:left;width:100%}
+.aero-item:hover{background:var(--bg2)}
+.aero-item.on{border:2px solid var(--acc);background:#E6F1FB}
+.aero-name{font-size:12px;font-weight:500}
+.aero-sub{font-size:11px;color:var(--tx2);margin-top:1px}
+/* Tyre card */
+.tyre-item{border:0.5px solid var(--bd);border-radius:8px;padding:8px 10px;background:var(--bg1);cursor:pointer;transition:all .12s;text-align:left;width:100%}
+.tyre-item:hover{background:var(--bg2)}
+.tyre-item.on{border:2px solid var(--acc);background:#E6F1FB}
+</style>
+</head>
+<body>
+<div style="padding:1rem 0">
+
+<!-- Header -->
+<div class="card">
+  <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:12px">
+    <div class="sec-lbl" style="margin:0">🔧 Engine Builder Pro</div>
+    <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center">
+      <div><div style="font-size:11px;color:var(--tx2);margin-bottom:3px">Fuel system</div><div class="tog-row"><button class="tog on" id="btn-efi" onclick="setFuel('efi')">EFI</button><button class="tog" id="btn-carb" onclick="setFuel('carb')">Carb</button></div></div>
+      <div><div style="font-size:11px;color:var(--tx2);margin-bottom:3px">Units</div><div class="tog-row"><button class="tog on" id="btn-met" onclick="setUnits('metric')">Metric</button><button class="tog" id="btn-imp" onclick="setUnits('imperial')">Imperial</button></div></div>
+      <div style="margin-top:18px"><button class="reset-btn" onclick="resetAll()">↺ Reset all</button></div>
+    </div>
+  </div>
+  <div class="grid2">
+    <div><div style="font-size:12px;color:var(--tx2);margin-bottom:4px">Make</div><select id="sel-make" style="width:100%"></select></div>
+    <div><div style="font-size:12px;color:var(--tx2);margin-bottom:4px">Model</div><select id="sel-model" style="width:100%"></select></div>
+  </div>
+</div>
+
+<!-- Tab nav -->
+<div class="tab-nav">
+  <button class="tab-btn on" onclick="switchTab('engine')">🔥 Engine</button>
+  <button class="tab-btn" onclick="switchTab('custom')">⚙️ Custom</button>
+  <button class="tab-btn" onclick="switchTab('tune')">🎛️ Tune &amp; FI</button>
+  <button class="tab-btn" onclick="switchTab('aero')">🏁 Aero &amp; Tyres</button>
+  <button class="tab-btn" onclick="switchTab('drag')">🚦 Drag</button>
+  <button class="tab-btn" onclick="switchTab('gears')">⚙️ Gears</button>
+  <button class="tab-btn" onclick="switchTab('dyno')">📈 Dyno</button>
+  <button class="tab-btn" onclick="switchTab('saves')">💾 Saves</button>
+</div>
+
+<!-- ENGINE TAB -->
+<div id="tab-engine" class="tab-panel on">
+  <div class="card"><div style="font-size:12px;color:var(--tx2);margin-bottom:6px">Fuel type</div><div id="fuel-pills"></div></div>
+  <div id="eng-sec" class="card" style="display:none">
+    <div class="sec-lbl">Engine selection</div>
+    <div class="cat-tabs" id="cat-tabs"></div>
+    <div class="eng-grid" id="eng-list"></div>
+  </div>
+  <div id="results-sec" style="display:none">
+    <div class="sec-lbl" style="margin-bottom:8px">Power output</div>
+    <div class="grid4" id="stat-cards"></div>
+    <div class="card" style="margin-top:12px">
+      <div class="row-btwn"><span style="font-size:13px;color:var(--tx2)">Stock</span><span style="font-size:13px;color:var(--tx2)" id="bar-s-lbl"></span></div>
+      <div class="pbar-wrap"><div class="pbar-s" id="bar-s"></div></div>
+      <div class="row-btwn" style="margin-top:9px"><span style="font-size:13px;color:var(--tx2)">Modified</span><span style="font-size:13px;font-weight:500" id="bar-m-lbl"></span></div>
+      <div class="pbar-wrap"><div class="pbar-m" id="bar-m"></div></div>
+      <div id="mat-fx" style="margin-top:10px;font-size:12px;color:var(--tx2);line-height:1.9"></div>
+    </div>
+    <button style="margin-top:4px;font-size:13px;padding:6px 14px" onclick="askClaude()">Ask Claude about this build ↗</button>
+  </div>
+</div>
+
+<!-- CUSTOM TAB -->
+<div id="tab-custom" class="tab-panel">
+  <div class="card">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;flex-wrap:wrap;gap:6px">
+      <div class="sec-lbl" style="margin:0">Custom engine builder</div>
+      <div style="display:flex;gap:5px"><button class="add-btn" onclick="applyCustomEngine()">Apply custom engine</button><button class="add-btn" onclick="clearCustomEngine()">Clear</button></div>
+    </div>
+    <div class="sec-lbl" style="margin-bottom:6px">Configuration</div>
+    <div id="config-grid" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(90px,1fr));gap:6px;margin-bottom:10px"></div>
+    <hr style="border:none;border-top:0.5px solid var(--bd);margin:10px 0">
+    <div class="sec-lbl" style="margin-bottom:8px">Displacement calculator</div>
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:8px;margin-bottom:8px">
+      <div><div style="font-size:11px;color:var(--tx2);margin-bottom:3px">Bore (mm)</div><input type="number" id="ce-bore" value="87" min="50" max="150" style="width:100%" oninput="calcDisp()"></div>
+      <div><div style="font-size:11px;color:var(--tx2);margin-bottom:3px">Stroke (mm)</div><input type="number" id="ce-stroke" value="84" min="40" max="150" style="width:100%" oninput="calcDisp()"></div>
+      <div><div style="font-size:11px;color:var(--tx2);margin-bottom:3px">Compression ratio</div><input type="number" id="ce-cr" value="10.5" min="6" max="18" step="0.1" style="width:100%" oninput="calcDisp()"></div>
+      <div><div style="font-size:11px;color:var(--tx2);margin-bottom:3px">Redline (rpm)</div><input type="number" id="ce-redline" value="7500" min="3000" max="12000" step="100" style="width:100%" oninput="calcDisp()"></div>
+    </div>
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:8px;margin-bottom:10px">
+      <div class="stat-card"><div class="stat-val" id="disp-cc">—</div><div class="stat-lbl">cc</div></div>
+      <div class="stat-card"><div class="stat-val" id="disp-ci">—</div><div class="stat-lbl">cubic inches</div></div>
+      <div class="stat-card"><div class="stat-val" id="disp-l">—</div><div class="stat-lbl">litres</div></div>
+      <div class="stat-card"><div class="stat-val" id="est-hp">—</div><div class="stat-lbl">est. base hp</div></div>
+    </div>
+    <div style="font-size:11px;color:var(--tx2);margin-bottom:3px">Custom engine name</div>
+    <input type="text" id="ce-name" placeholder="e.g. My built 5.0L LS V8" style="width:100%;margin-bottom:6px">
+  </div>
+  <div id="mat-sec" class="card" style="display:none"><div class="sec-lbl">Material upgrades</div><div id="mat-rows"></div></div>
+</div>
+
+<!-- TUNE & FI TAB -->
+<div id="tab-tune" class="tab-panel">
+  <div id="fi-sec" class="card" style="display:none">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;flex-wrap:wrap;gap:6px">
+      <div class="sec-lbl" style="margin:0">Forced induction</div>
+      <div style="display:flex;gap:6px;flex-wrap:wrap">
+        <button class="add-btn" onclick="addFI('turbo')">+ Turbo</button>
+        <button class="add-btn" onclick="addFI('sc')">+ Supercharger</button>
+        <button class="add-btn" onclick="clearFI()">Clear all</button>
+      </div>
+    </div>
+    <div id="fi-none" style="font-size:12px;color:var(--tx2)">Naturally aspirated — add turbos or superchargers above.</div>
+    <div id="fi-list" style="display:none"><div class="fi-grid" id="fi-cards"></div><div style="margin-top:8px;font-size:12px;color:var(--tx2)" id="fi-summary"></div></div>
+  </div>
+  <div id="tune-sec" class="card" style="display:none"><div class="sec-lbl">Tune settings</div><div id="tune-rows"></div></div>
+</div>
+
+<!-- AERO & TYRES TAB -->
+<div id="tab-aero" class="tab-panel">
+  <div class="card">
+    <div class="sec-lbl">Front splitter / spoiler</div>
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px;margin-bottom:4px" id="front-aero-list"></div>
+  </div>
+  <div class="card">
+    <div class="sec-lbl">Rear wing</div>
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px;margin-bottom:4px" id="rear-aero-list"></div>
+  </div>
+  <div class="card">
+    <div class="sec-lbl">Tyre compound</div>
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px;margin-bottom:4px" id="tyre-list"></div>
+  </div>
+  <div class="card" id="aero-stats-card" style="display:none">
+    <div class="sec-lbl">Aero summary</div>
+    <div class="grid4" id="aero-stats"></div>
+    <div style="margin-top:10px;font-size:12px;color:var(--tx2);line-height:1.8" id="aero-notes"></div>
+  </div>
+</div>
+
+<!-- DRAG TAB -->
+<div id="tab-drag" class="tab-panel">
+  <div class="card">
+    <div class="sec-lbl">Vehicle setup</div>
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:8px;margin-bottom:10px">
+      <div><div style="font-size:11px;color:var(--tx2);margin-bottom:3px">Vehicle weight (kg)</div><input type="number" id="drag-weight" value="1400" min="500" max="4000" style="width:100%" oninput="calcDrag()"></div>
+      <div><div style="font-size:11px;color:var(--tx2);margin-bottom:3px">Driver weight (kg)</div><input type="number" id="drag-driver" value="80" min="40" max="200" style="width:100%" oninput="calcDrag()"></div>
+      <div><div style="font-size:11px;color:var(--tx2);margin-bottom:3px">Tyre width (mm)</div><input type="number" id="drag-tyre" value="245" min="100" max="400" style="width:100%" oninput="calcDrag()"></div>
+      <div><div style="font-size:11px;color:var(--tx2);margin-bottom:3px">Drivetrain</div><select id="drag-drive" onchange="calcDrag()" style="width:100%"><option value="0.15">RWD</option><option value="0.12">AWD</option><option value="0.18">FWD</option></select></div>
+      <div><div style="font-size:11px;color:var(--tx2);margin-bottom:3px">Launch RPM</div><input type="number" id="drag-launch" value="3500" min="1000" max="8000" step="100" style="width:100%" oninput="calcDrag()"></div>
+      <div><div style="font-size:11px;color:var(--tx2);margin-bottom:3px">Traction (0–1)</div><input type="number" id="drag-traction" value="0.85" min="0.3" max="1" step="0.05" style="width:100%" oninput="calcDrag()"></div>
+    </div>
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:8px;margin-bottom:14px" id="drag-stats"></div>
+    <div id="drag-breakdown"></div>
+    <div style="position:relative;width:100%;height:220px;margin-top:10px"><canvas id="drag-chart"></canvas></div>
+  </div>
+</div>
+
+<!-- GEARS TAB -->
+<div id="tab-gears" class="tab-panel">
+  <div class="card">
+    <div class="sec-lbl">Gear ratios</div>
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:8px;margin-bottom:10px">
+      <div><div style="font-size:11px;color:var(--tx2);margin-bottom:3px">Final drive</div><input type="number" id="gr-final" value="3.73" min="2" max="6" step="0.01" style="width:100%" oninput="calcGears()"></div>
+      <div><div style="font-size:11px;color:var(--tx2);margin-bottom:3px">Tyre diameter (mm)</div><input type="number" id="gr-tyre" value="660" min="400" max="900" style="width:100%" oninput="calcGears()"></div>
+      <div><div style="font-size:11px;color:var(--tx2);margin-bottom:3px">Redline (rpm)</div><input type="number" id="gr-redline" value="7000" min="3000" max="12000" step="100" style="width:100%" oninput="calcGears()"></div>
+    </div>
+    <div id="gear-inputs" style="margin-bottom:10px"></div>
+    <div style="display:flex;gap:8px;margin-bottom:10px;flex-wrap:wrap">
+      <button class="add-btn" onclick="addGear()">+ Add gear</button>
+      <button class="add-btn" onclick="removeGear()">- Remove gear</button>
+    </div>
+    <div class="sec-lbl" style="margin-bottom:6px">Speed at redline</div>
+    <div id="gear-table"></div>
+    <div style="position:relative;width:100%;height:200px;margin-top:12px"><canvas id="gear-chart"></canvas></div>
+  </div>
+  <div class="card">
+    <div class="sec-lbl">Power to weight</div>
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:8px;margin-bottom:10px">
+      <div><div style="font-size:11px;color:var(--tx2);margin-bottom:3px">Vehicle weight (kg)</div><input type="number" id="ptw-weight" value="1400" min="300" max="5000" style="width:100%" oninput="calcPTW()"></div>
+      <div><div style="font-size:11px;color:var(--tx2);margin-bottom:3px">Driver weight (kg)</div><input type="number" id="ptw-driver" value="80" min="40" max="200" style="width:100%" oninput="calcPTW()"></div>
+    </div>
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:8px;margin-bottom:12px" id="ptw-stats"></div>
+    <div id="ptw-compare"></div>
+  </div>
+</div>
+
+<!-- DYNO TAB -->
+<div id="tab-dyno" class="tab-panel">
+  <div class="card">
+    <div class="sec-lbl" style="margin-bottom:6px">Static dyno chart</div>
+    <div class="dyno-legend">
+      <span style="display:flex;align-items:center;gap:5px"><b style="display:inline-block;width:20px;height:3px;background:#888780;border-radius:2px"></b>Stock HP</span>
+      <span style="display:flex;align-items:center;gap:5px"><b style="display:inline-block;width:20px;height:0;border-top:2.5px dashed #185FA5"></b>Mod HP</span>
+      <span style="display:flex;align-items:center;gap:5px"><b style="display:inline-block;width:20px;height:3px;background:#1D9E75;border-radius:2px"></b>Mod Tq</span>
+      <span style="display:flex;align-items:center;gap:5px"><b style="display:inline-block;width:20px;height:0;border-top:1.5px dashed #9FE1CB"></b>Stock Tq</span>
+    </div>
+    <div style="position:relative;width:100%;height:240px"><canvas id="static-dyno"></canvas></div>
+  </div>
+  <div class="card">
+    <div class="sec-lbl" style="margin-bottom:8px">Live dyno — throttle simulator</div>
+    <div style="background:var(--bg2);border-radius:8px;padding:10px 14px;margin-bottom:10px">
+      <div style="display:grid;grid-template-columns:80px 1fr 60px;align-items:center;gap:10px">
+        <div style="font-size:12px;color:var(--tx2)">Throttle</div>
+        <input type="range" id="throttle-sl" min="0" max="100" value="0" style="width:100%" oninput="onThrottle(this.value)">
+        <div class="sl-val" id="throttle-pct">0%</div>
+      </div>
+      <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin-top:10px">
+        <div class="stat-card"><div class="stat-val" id="live-rpm">800</div><div class="stat-lbl">RPM</div></div>
+        <div class="stat-card"><div class="stat-val" id="live-hp">—</div><div class="stat-lbl" id="live-hp-lbl">HP</div></div>
+        <div class="stat-card"><div class="stat-val" id="live-tq">—</div><div class="stat-lbl" id="live-tq-lbl">Torque</div></div>
+      </div>
+    </div>
+    <div style="position:relative;width:100%;height:240px"><canvas id="live-dyno"></canvas></div>
+  </div>
+</div>
+
+<!-- SAVES TAB -->
+<div id="tab-saves" class="tab-panel">
+  <div class="card">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;flex-wrap:wrap;gap:8px">
+      <div class="sec-lbl" style="margin:0">💾 Build save slots</div>
+      <div style="font-size:12px;color:var(--tx2)">Saves persist in your browser</div>
+    </div>
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:10px" id="save-slots"></div>
+  </div>
+  <div class="card" id="save-preview" style="display:none">
+    <div class="sec-lbl">Build preview</div>
+    <div id="save-preview-content"></div>
+  </div>
+</div>
+
+</div><!-- end root -->
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.js"></script>
+<script>
+'use strict';
+// ── State ──────────────────────────────────────────────────────────────────
+let unitMode='metric',fuelMode='efi',fuelType='95';
+let selMake=null,selModel=null,selEng=null,selMats={},activeCat=null;
+let staticChart=null,liveChart=null,dragChart=null,gearChart=null;
+let fiUnits=[],tuneVals={};
+let customEngActive=false,customEng=null;
+let dynoCurveCache=null;
+let throttlePct=0;
+let gearCount=6,gearRatios=[3.36,2.10,1.47,1.11,0.85,0.67];
+let currentTab='engine';
+let lastModHp=300,lastModTq=400,lastEng=null;
+let selFrontAero='none',selRearAero='none',selTyre='street';
+const MAX_SLOTS=8;
+
+// ── Helpers ─────────────────────────────────────────────────────────────────
+const hpToKw=hp=>Math.round(hp*0.7457);
+const nmToLbft=nm=>Math.round(nm*0.7376);
+const rawP=hp=>unitMode==='metric'?hpToKw(hp):hp;
+const rawT=nm=>unitMode==='metric'?nm:nmToLbft(nm);
+const pUnit=()=>unitMode==='metric'?'kW':'hp';
+const tUnit=()=>unitMode==='metric'?'Nm':'lb-ft';
+const pLbl=()=>unitMode==='metric'?'Power (kW)':'Horsepower';
+const isDark=()=>window.matchMedia('(prefers-color-scheme:dark)').matches;
+const chartColors=()=>({ax:isDark()?'#888780':'#B4B2A9',grid:isDark()?'rgba(255,255,255,0.07)':'rgba(0,0,0,0.06)',tx:isDark()?'#B4B2A9':'#5F5E5A',bg:isDark()?'#2C2C2A':'#fff'});
+
+// ── Aero data ────────────────────────────────────────────────────────────────
+const FRONT_AERO=[
+  {id:'none',name:'No front aero',downforce:0,drag:0,hpPenalty:0,note:'Stock front end'},
+  {id:'lip',name:'Chin lip splitter',downforce:20,drag:2,hpPenalty:1,note:'Small downforce gain'},
+  {id:'splitter_s',name:'Street splitter',downforce:50,drag:5,hpPenalty:2,note:'Balanced street use'},
+  {id:'splitter_r',name:'Race splitter',downforce:120,drag:12,hpPenalty:5,note:'Full race front splitter'},
+  {id:'canards',name:'Front canards',downforce:40,drag:4,hpPenalty:2,note:'Aero canards, JDM style'},
+  {id:'undertray',name:'Full undertray',downforce:90,drag:3,hpPenalty:1,note:'Manages airflow under car'},
+  {id:'splitter_gt',name:'GT3 spec splitter',downforce:200,drag:18,hpPenalty:8,note:'Full GT3 front package'},
+];
+const REAR_AERO=[
+  {id:'none',name:'No rear wing',downforce:0,drag:0,hpPenalty:0,note:'Stock rear end'},
+  {id:'duck_tail',name:'Duck tail spoiler',downforce:30,drag:3,hpPenalty:1,note:'Subtle, OEM-style'},
+  {id:'trunk_spoiler',name:'Trunk spoiler',downforce:60,drag:6,hpPenalty:2,note:'Common street mod'},
+  {id:'wing_s',name:'Street wing (low)',downforce:100,drag:10,hpPenalty:4,note:'Adjustable street wing'},
+  {id:'wing_m',name:'GT wing (medium)',downforce:180,drag:18,hpPenalty:7,note:'Medium GT wing'},
+  {id:'wing_high',name:'GT wing (high attack)',downforce:280,drag:30,hpPenalty:12,note:'High downforce, high drag'},
+  {id:'wing_gt3',name:'GT3 race wing',downforce:400,drag:40,hpPenalty:16,note:'Full race rear wing'},
+  {id:'diffuser',name:'Rear diffuser',downforce:70,drag:2,hpPenalty:1,note:'Manages underbody air'},
+  {id:'gurney',name:'Gurney flap',downforce:50,drag:8,hpPenalty:3,note:'Simple rear lip flap'},
+];
+const TYRES=[
+  {id:'street',name:'Street (H/V rated)',cls:'p-rubber',traction:0.82,hpMod:0,lapMod:0,note:'OEM all-round tyre'},
+  {id:'performance',name:'Performance (W rated)',cls:'p-rubber',traction:0.87,hpMod:0,lapMod:1,note:'High performance street'},
+  {id:'semi_slick',name:'Semi-slick',cls:'p-semi',traction:0.92,hpMod:0,lapMod:4,note:'Track day / road legal'},
+  {id:'slick_s',name:'Slick (soft)',cls:'p-slick',traction:0.97,hpMod:0,lapMod:8,note:'Soft compound race slick'},
+  {id:'slick_m',name:'Slick (medium)',cls:'p-slick',traction:0.95,hpMod:0,lapMod:6,note:'Medium compound race slick'},
+  {id:'slick_h',name:'Slick (hard)',cls:'p-slick',traction:0.93,hpMod:0,lapMod:4,note:'Hard compound, long life'},
+  {id:'drag_radial',name:'Drag radial',cls:'p-rubber',traction:0.99,hpMod:0,lapMod:-2,note:'Sticky drag strip tyre'},
+  {id:'wet',name:'Wet compound',cls:'p-wet',traction:0.75,hpMod:0,lapMod:-3,note:'Full wet weather tyre'},
+  {id:'all_terrain',name:'All terrain (4WD)',cls:'p-rubber',traction:0.78,hpMod:-5,lapMod:-8,note:'Off-road capable'},
+];
+
+// ── Forced Induction ─────────────────────────────────────────────────────────
+const TURBO_SIZES=[
+  {id:'t28',name:'T28 Single',type:'turbo',hpAdd:80,tqAdd:100,note:'Small responsive'},
+  {id:'gt28',name:'GT2871R',type:'turbo',hpAdd:110,tqAdd:130,note:'Street/track'},
+  {id:'gt35',name:'GT3582R',type:'turbo',hpAdd:180,tqAdd:200,note:'Large spool'},
+  {id:'gt42',name:'GT4202R',type:'turbo',hpAdd:250,tqAdd:280,note:'Big single 600+hp'},
+  {id:'pt6266',name:'Precision 6266',type:'turbo',hpAdd:220,tqAdd:240,note:'Street/strip'},
+  {id:'pt7675',name:'Precision 7675',type:'turbo',hpAdd:350,tqAdd:380,note:'Drag spec'},
+  {id:'bw_efr',name:'BorgWarner EFR7163',type:'turbo',hpAdd:160,tqAdd:180,note:'Fast spool'},
+  {id:'hks_gt3',name:'HKS GT III 7460',type:'turbo',hpAdd:130,tqAdd:155,note:'JDM fave'},
+];
+const SC_SIZES=[
+  {id:'roots_s',name:'Roots 6-71',type:'sc',hpAdd:80,tqAdd:110,note:'Classic roots'},
+  {id:'roots_l',name:'Roots 14-71',type:'sc',hpAdd:140,tqAdd:180,note:'Big block'},
+  {id:'whipple29',name:'Whipple 2.9L',type:'sc',hpAdd:160,tqAdd:200,note:'Twin-screw'},
+  {id:'whipple38',name:'Whipple 3.8L',type:'sc',hpAdd:220,tqAdd:270,note:'Twin-screw max'},
+  {id:'procharger',name:'ProCharger D1SC',type:'sc',hpAdd:130,tqAdd:150,note:'Centrifugal'},
+  {id:'pro_f1x',name:'ProCharger F1X',type:'sc',hpAdd:200,tqAdd:230,note:'Race centrifugal'},
+  {id:'eaton_m90',name:'Eaton M90',type:'sc',hpAdd:90,tqAdd:120,note:'OEM-style'},
+  {id:'vmp_gen3',name:'VMP Gen3R 3.0L',type:'sc',hpAdd:170,tqAdd:210,note:'Mustang/LS'},
+];
+
+// ── Tune ─────────────────────────────────────────────────────────────────────
+const TUNE_EFI=[
+  {id:'afr',lbl:'AFR target',min:11,max:16,val:14.7,step:0.1,unit:'',fmt:v=>v.toFixed(1),hpFn:v=>{const d=v-14.7;return d<0?Math.round(-d*18):Math.round(-d*10);}},
+  {id:'boost',lbl:'Boost (psi)',min:0,max:50,val:0,step:1,unit:' psi',fmt:v=>Math.round(v),hpFn:v=>Math.round(v*6.5)},
+  {id:'timing',lbl:'Ignition adv.',min:0,max:36,val:14,step:1,unit:'°',fmt:v=>Math.round(v),hpFn:v=>Math.round((v-14)*1.8)},
+  {id:'idle',lbl:'Idle RPM',min:600,max:2500,val:800,step:50,unit:' rpm',fmt:v=>Math.round(v),hpFn:()=>0},
+  {id:'fuel_p',lbl:'Fuel pressure',min:30,max:100,val:43,step:1,unit:' psi',fmt:v=>Math.round(v),hpFn:v=>Math.round((v-43)*0.4)},
+  {id:'iat',lbl:'Intake temp',min:-10,max:60,val:25,step:1,unit:'°C',fmt:v=>Math.round(v),hpFn:v=>Math.round((25-v)*0.5)},
+  {id:'cam_adv',lbl:'Cam advance',min:0,max:30,val:0,step:1,unit:'°',fmt:v=>Math.round(v),hpFn:v=>Math.round(v*1.5)},
+  {id:'lambda',lbl:'Lambda',min:0.75,max:1.1,val:1.0,step:0.01,unit:'λ',fmt:v=>v.toFixed(2),hpFn:v=>{const d=v-1.0;return d<0?Math.round(-d*40):Math.round(-d*25);}},
+];
+const TUNE_CARB=[
+  {id:'jet',lbl:'Main jet size',min:100,max:180,val:130,step:1,unit:'',fmt:v=>Math.round(v),hpFn:v=>{const d=v-130;return d>0?Math.round(d*0.4):Math.round(d*0.3);}},
+  {id:'needle',lbl:'Needle clip',min:1,max:7,val:3,step:1,unit:'',fmt:v=>Math.round(v),hpFn:v=>Math.round((v-3)*3)},
+  {id:'float',lbl:'Float height mm',min:10,max:25,val:15,step:0.5,unit:' mm',fmt:v=>v.toFixed(1),hpFn:v=>Math.round((15-v)*1.2)},
+  {id:'idle_mix',lbl:'Idle mixture',min:0.5,max:4,val:1.5,step:0.1,unit:' turns',fmt:v=>v.toFixed(1),hpFn:v=>Math.round((v-1.5)*2)},
+  {id:'accel',lbl:'Accel pump',min:0,max:10,val:4,step:1,unit:'',fmt:v=>Math.round(v),hpFn:v=>Math.round((v-4)*1.5)},
+  {id:'idle_rpm',lbl:'Idle RPM',min:500,max:2000,val:750,step:50,unit:' rpm',fmt:v=>Math.round(v),hpFn:()=>0},
+];
+
+// ── Engines ───────────────────────────────────────────────────────────────────
+const CONFIGS=[{id:'i3',lbl:'Inline 3',cyl:3},{id:'i4',lbl:'Inline 4',cyl:4},{id:'i6',lbl:'Inline 6',cyl:6},{id:'v6',lbl:'V6',cyl:6},{id:'v8',lbl:'V8',cyl:8},{id:'v10',lbl:'V10',cyl:10},{id:'v12',lbl:'V12',cyl:12},{id:'flat4',lbl:'Flat 4',cyl:4},{id:'flat6',lbl:'Flat 6',cyl:6},{id:'rotary',lbl:'Rotary',cyl:0},{id:'v16',lbl:'V16',cyl:16},{id:'w12',lbl:'W12',cyl:12}];
+let selConfig='v8';
+
+const FUEL_TYPES=[
+  {id:'91',lbl:'91 RON',cls:'fp-91',hpMod:-3},{id:'95',lbl:'95 RON',cls:'fp-95',hpMod:0},{id:'98',lbl:'98 RON',cls:'fp-98',hpMod:5},
+  {id:'e85',lbl:'E85',cls:'fp-e85',hpMod:18},{id:'e100',lbl:'E100',cls:'fp-e100',hpMod:22},{id:'meth',lbl:'Methanol',cls:'fp-meth',hpMod:25},
+  {id:'avgas',lbl:'AvGas',cls:'fp-avgas',hpMod:15},{id:'diesel',lbl:'Diesel',cls:'fp-diesel',hpMod:-10},{id:'lpg',lbl:'LPG',cls:'fp-lpg',hpMod:-8},
+];
+
+const ENGINES={
+  'Australian':[
+    {id:'rb30e',name:'RB30E I6',hp:114,tq:236,disp:'3.0L',cyl:6,tag:'aus',note:'VL Commodore'},
+    {id:'ecotec',name:'Ecotec 3.8L V6',hp:152,tq:305,disp:'3.8L',cyl:6,tag:'aus',note:'VT/VX/VY'},
+    {id:'ls1au',name:'LS1 5.7L V8',hp:306,tq:500,disp:'5.7L',cyl:8,tag:'aus',note:'Iconic Holden V8'},
+    {id:'ls2au',name:'LS2 6.0L V8',hp:300,tq:510,disp:'6.0L',cyl:8,tag:'aus',note:'VZ/VE SS'},
+    {id:'ls3au',name:'LS3 6.2L V8',hp:317,tq:550,disp:'6.2L',cyl:8,tag:'aus',note:'VF SS'},
+    {id:'lsa_au',name:'LSA 6.2L SC V8',hp:430,tq:577,disp:'6.2L',cyl:8,tag:'turbo',note:'HSV GTS'},
+    {id:'ls9au',name:'LS9 6.2L SC V8',hp:480,tq:620,disp:'6.2L',cyl:8,tag:'turbo',note:'GTSR W1'},
+    {id:'barra_na',name:'Barra 4.0L NA',hp:190,tq:380,disp:'4.0L',cyl:6,tag:'aus',note:'Falcon XR6 NA'},
+    {id:'barra_t',name:'Barra 4.0L Turbo',hp:245,tq:450,disp:'4.0L',cyl:6,tag:'turbo',note:'XR6 Turbo'},
+    {id:'barra_f6',name:'Barra F6 Typhoon',hp:270,tq:480,disp:'4.0L',cyl:6,tag:'turbo',note:'F6 Typhoon'},
+  ],
+  'JDM — RB':[
+    {id:'rb20det',name:'RB20DET I6',hp:212,tq:258,disp:'2.0L',cyl:6,tag:'turbo',note:'R32 GTS-T'},
+    {id:'rb25s2',name:'RB25DET S2 I6',hp:280,tq:310,disp:'2.5L',cyl:6,tag:'turbo',note:'Series 2'},
+    {id:'rb26dett',name:'RB26DETT I6',hp:276,tq:289,disp:'2.6L',cyl:6,tag:'turbo',note:'GT-R twin-turbo'},
+    {id:'rb28',name:'RB28DETT I6',hp:350,tq:340,disp:'2.8L',cyl:6,tag:'turbo',note:'Stroked RB26'},
+    {id:'rb30det',name:'RB30DET I6',hp:300,tq:370,disp:'3.0L',cyl:6,tag:'turbo',note:'Stroked turbo'},
+    {id:'rb30_26h',name:'RB30/RB26 Head',hp:380,tq:410,disp:'3.0L',cyl:6,tag:'turbo',note:'Classic Aussie build'},
+  ],
+  'JDM — 2JZ/1JZ':[
+    {id:'1jzvvti',name:'1JZ-GTE VVTi I6',hp:285,tq:379,disp:'2.5L',cyl:6,tag:'turbo',note:'VVTi single'},
+    {id:'2jzgte',name:'2JZ-GTE I6',hp:321,tq:441,disp:'3.0L',cyl:6,tag:'turbo',note:'Twin-turbo icon'},
+    {id:'2jz_built',name:'2JZ-GTE Built',hp:600,tq:580,disp:'3.0L',cyl:6,tag:'turbo',note:'Fully built'},
+  ],
+  'JDM — SR/4cyl':[
+    {id:'sr20det',name:'SR20DET I4',hp:205,tq:274,disp:'2.0L',cyl:4,tag:'turbo',note:'S13/S14/S15'},
+    {id:'sr20bt',name:'SR20DET Blacktop',hp:220,tq:284,disp:'2.0L',cyl:4,tag:'turbo',note:'S15 spec-R'},
+    {id:'4age',name:'4A-GE I4',hp:128,tq:150,disp:'1.6L',cyl:4,tag:'jdm',note:'AE86 20v'},
+    {id:'3sgte',name:'3S-GTE I4',hp:245,tq:304,disp:'2.0L',cyl:4,tag:'turbo',note:'MR2/Celica GT4'},
+    {id:'ej257',name:'EJ257 H4',hp:305,tq:407,disp:'2.5L',cyl:4,tag:'turbo',note:'STI'},
+    {id:'k20a',name:'K20A I4',hp:220,tq:206,disp:'2.0L',cyl:4,tag:'jdm',note:'Type R VTEC'},
+    {id:'4b11t',name:'4B11T I4',hp:291,tq:350,disp:'2.0L',cyl:4,tag:'turbo',note:'Evo X'},
+  ],
+  'JDM — Rotary':[
+    {id:'13b_na',name:'13B-MSP NA',hp:238,tq:221,disp:'1.3L',cyl:0,tag:'jdm',note:'RX-8'},
+    {id:'13b_rew',name:'13B-REW TT',hp:276,tq:314,disp:'1.3L',cyl:0,tag:'turbo',note:'FD RX-7'},
+    {id:'13b_built',name:'13B Built ST',hp:450,tq:380,disp:'1.3L',cyl:0,tag:'turbo',note:'Single turbo built'},
+    {id:'20b',name:'20B-REW Triple',hp:300,tq:347,disp:'2.0L',cyl:0,tag:'turbo',note:'3-rotor Cosmo'},
+  ],
+  'American V8':[
+    {id:'sbc305',name:'SBC 305 5.0L',hp:185,tq:380,disp:'5.0L',cyl:8,tag:'am',note:'Small block 305'},
+    {id:'sbc350',name:'SBC 350 5.7L',hp:255,tq:475,disp:'5.7L',cyl:8,tag:'am',note:'Classic small block'},
+    {id:'ls1',name:'LS1 5.7L V8',hp:345,tq:475,disp:'5.7L',cyl:8,tag:'am',note:'3rd gen icon'},
+    {id:'ls3',name:'LS3 6.2L V8',hp:430,tq:575,disp:'6.2L',cyl:8,tag:'am',note:'Popular swap'},
+    {id:'ls7',name:'LS7 7.0L V8',hp:505,tq:637,disp:'7.0L',cyl:8,tag:'am',note:'C6 Z06'},
+    {id:'lt4',name:'LT4 6.2L SC',hp:650,tq:880,disp:'6.2L',cyl:8,tag:'turbo',note:'Z06/ZL1'},
+    {id:'coyote50',name:'5.0L Coyote V8',hp:460,tq:569,disp:'5.0L',cyl:8,tag:'am',note:'Mustang GT'},
+    {id:'hellcat',name:'6.2L Hellcat SC',hp:717,tq:880,disp:'6.2L',cyl:8,tag:'turbo',note:'SC HEMI'},
+    {id:'demon170',name:'6.2L Demon 170',hp:1025,tq:945,disp:'6.2L',cyl:8,tag:'turbo',note:'1025hp E85'},
+    {id:'bbc454',name:'BBC 454 7.4L',hp:365,tq:610,disp:'7.4L',cyl:8,tag:'am',note:'Big block'},
+    {id:'godzilla',name:'7.3L Godzilla V8',hp:430,tq:658,disp:'7.3L',cyl:8,tag:'am',note:'Torque king'},
+  ],
+  'European':[
+    {id:'s54',name:'BMW S54 3.2L I6',hp:338,tq:355,disp:'3.2L',cyl:6,tag:'eu',note:'E46 M3'},
+    {id:'s65',name:'BMW S65 4.0L V8',hp:414,tq:400,disp:'4.0L',cyl:8,tag:'eu',note:'E92 M3'},
+    {id:'s85',name:'BMW S85 5.0L V10',hp:507,tq:384,disp:'5.0L',cyl:10,tag:'eu',note:'E60 M5 V10'},
+    {id:'b58',name:'BMW B58 3.0L I6',hp:382,tq:500,disp:'3.0L',cyl:6,tag:'turbo',note:'Supra GR/Z4'},
+    {id:'m177',name:'AMG M177 4.0L TT',hp:639,tq:900,disp:'4.0L',cyl:8,tag:'turbo',note:'GT63S/C63S'},
+    {id:'gt3_40',name:'Porsche GT3 4.0L',hp:502,tq:470,disp:'4.0L',cyl:6,tag:'eu',note:'992 GT3'},
+    {id:'911ts',name:'Porsche 911 TT S',hp:640,tq:800,disp:'3.8L',cyl:6,tag:'turbo',note:'992 Turbo S'},
+  ],
+  'SUV / 4WD':[
+    {id:'patrol_tb45e',name:'TB45E I6',hp:161,tq:353,disp:'4.5L',cyl:6,tag:'aus',note:'GQ/GU Patrol petrol'},
+    {id:'patrol_tb48de',name:'TB48DE I6',hp:194,tq:392,disp:'4.8L',cyl:6,tag:'aus',note:'GU Patrol 4.8 petrol'},
+    {id:'patrol_td42',name:'TD42 I6 Diesel',hp:96,tq:235,disp:'4.2L',cyl:6,tag:'aus',note:'GQ Patrol diesel'},
+    {id:'patrol_zd30',name:'ZD30DDTi I4',hp:118,tq:285,disp:'3.0L',cyl:4,tag:'turbo',note:'GU Patrol turbo diesel'},
+    {id:'patrol_vk56',name:'VK56VD V8',hp:298,tq:560,disp:'5.6L',cyl:8,tag:'am',note:'Y62 Patrol V8'},
+    {id:'lc200_1vdftv',name:'1VD-FTV V8 Diesel',hp:200,tq:650,disp:'4.5L',cyl:8,tag:'aus',note:'LandCruiser 200 Series'},
+    {id:'lc200_1urfe',name:'1UR-FE V8 Petrol',hp:285,tq:445,disp:'4.6L',cyl:8,tag:'aus',note:'LandCruiser 200 Series'},
+    {id:'hilux_1grfe',name:'1GR-FE V6',hp:163,tq:301,disp:'4.0L',cyl:6,tag:'aus',note:'Hilux/4Runner V6'},
+    {id:'ranger_px_tdci',name:'2.0L TDCi I4',hp:170,tq:405,disp:'2.0L',cyl:4,tag:'turbo',note:'Ford Ranger PX3'},
+    {id:'dmax_4jj1',name:'4JJ1-TCX I4 Diesel',hp:163,tq:430,disp:'3.0L',cyl:4,tag:'turbo',note:'D-Max / MU-X'},
+    {id:'pajero_6g75',name:'6G75 V6 MIVEC',hp:170,tq:314,disp:'3.8L',cyl:6,tag:'aus',note:'Pajero NW/NX'},
+    {id:'brute_392',name:'392 HEMI V8',hp:485,tq:644,disp:'6.4L',cyl:8,tag:'am',note:'Jeep Wrangler Rubicon 392'},
+  ],
+};
+
+const CARS={
+  'Holden':{'Commodore VL (1986-1988)':{sEng:'rb30e',sHp:114,sTq:236},'Commodore VY/VZ SS':{sEng:'ls1au',sHp:306,sTq:500},'Commodore VE SS':{sEng:'ls2au',sHp:300,sTq:510},'Commodore VF SS':{sEng:'ls3au',sHp:317,sTq:550},'HSV GTS VF':{sEng:'lsa_au',sHp:430,sTq:577},'HSV GTSR W1':{sEng:'ls9au',sHp:474,sTq:620},'Monaro CV8':{sEng:'ls1au',sHp:306,sTq:500},'Torana LH/LX':{sEng:'ecotec',sHp:100,sTq:220},'Ute VE SS':{sEng:'ls2au',sHp:300,sTq:510},'Maloo R8 VF':{sEng:'ls3au',sHp:317,sTq:550}},
+  'Nissan Patrol':{'GQ Patrol (1987-1997) TD42':{sEng:'patrol_td42',sHp:96,sTq:235},'GQ Patrol (1987-1997) TB45':{sEng:'patrol_tb45e',sHp:161,sTq:353},'GU Patrol (1997-2013) ZD30':{sEng:'patrol_zd30',sHp:118,sTq:285},'GU Patrol (1997-2013) TB45':{sEng:'patrol_tb45e',sHp:161,sTq:353},'GU Patrol (1997-2013) TB48':{sEng:'patrol_tb48de',sHp:194,sTq:392},'Y62 Patrol (2013-present)':{sEng:'patrol_vk56',sHp:298,sTq:560}},
+  'Toyota':{
+    'Supra MK4 JZA80':{sEng:'2jzgte',sHp:321,sTq:441},'GR Supra A90':{sEng:'b58',sHp:382,sTq:500},'GR86':{sEng:'ej257',sHp:228,sTq:249},
+    'AE86 Corolla':{sEng:'4age',sHp:128,sTq:150},'MR2 SW20 Turbo':{sEng:'3sgte',sHp:245,sTq:304},'Chaser JZX100':{sEng:'1jzvvti',sHp:285,sTq:379},
+    'LandCruiser 200 Series':{sEng:'lc200_1vdftv',sHp:200,sTq:650},'Hilux Surf / 4Runner':{sEng:'hilux_1grfe',sHp:163,sTq:301},
+  },
+  'Nissan':{
+    'Skyline GT-R R32':{sEng:'rb26dett',sHp:276,sTq:289},'Skyline GT-R R34':{sEng:'rb26dett',sHp:276,sTq:289},
+    'Silvia S13':{sEng:'sr20det',sHp:205,sTq:274},'Silvia S15 Spec-R':{sEng:'sr20bt',sHp:250,sTq:274},
+    '180SX':{sEng:'sr20det',sHp:205,sTq:274},'GT-R R35':{sEng:'rb26dett',sHp:480,sTq:588},
+  },
+  'Subaru':{'WRX STI GD':{sEng:'ej257',sHp:305,sTq:407},'WRX STI GR':{sEng:'ej257',sHp:305,sTq:407},'BRZ ZC6':{sEng:'3sgte',sHp:200,sTq:205}},
+  'Mazda':{'RX-7 FD3S':{sEng:'13b_rew',sHp:276,sTq:314},'RX-7 FC3S':{sEng:'13b_na',sHp:146,sTq:195},'RX-8 SE3P':{sEng:'13b_na',sHp:238,sTq:221}},
+  'Mitsubishi':{'Lancer Evo VII-IX':{sEng:'4b11t',sHp:286,sTq:402},'Lancer Evo X':{sEng:'4b11t',sHp:291,sTq:350},'Pajero NX':{sEng:'pajero_6g75',sHp:170,sTq:314}},
+  'Honda':{'Civic EK9 Type R':{sEng:'k20a',sHp:185,sTq:162},'Integra DC2 Type R':{sEng:'k20a',sHp:195,sTq:181},'S2000 AP1/AP2':{sEng:'k20a',sHp:237,sTq:208}},
+  'Ford':{'Mustang GT (2018-2023)':{sEng:'coyote50',sHp:460,sTq:569},'Mustang GT500':{sEng:'hellcat',sHp:760,sTq:847},'Falcon XR6 Turbo':{sEng:'barra_t',sHp:245,sTq:450},'Falcon XR8':{sEng:'ls1au',sHp:290,sTq:500},'Ranger Wildtrak':{sEng:'ranger_px_tdci',sHp:170,sTq:405}},
+  'Isuzu':{'D-Max / MU-X':{sEng:'dmax_4jj1',sHp:163,sTq:430}},
+  'Chevrolet/GM':{'Camaro SS Gen6':{sEng:'ls3',sHp:455,sTq:617},'Camaro ZL1':{sEng:'lt4',sHp:650,sTq:880},'Corvette C6 Z06':{sEng:'ls7',sHp:505,sTq:637}},
+  'Dodge/Chrysler':{'Challenger Hellcat':{sEng:'hellcat',sHp:717,sTq:880},'Challenger Demon 170':{sEng:'demon170',sHp:1025,sTq:945}},
+  'BMW':{'M3 E46':{sEng:'s54',sHp:338,sTq:355},'M3 E92':{sEng:'s65',sHp:414,sTq:400},'M5 E60':{sEng:'s85',sHp:507,sTq:384}},
+  'Jeep':{'Wrangler Rubicon 392':{sEng:'brute_392',sHp:470,sTq:637}},
+};
+
+// Materials
+const MATS_PISTON=[{id:'cast',lbl:'Cast',cls:'p-iron',hp:0,tq:0},{id:'hyp',lbl:'Hypereutectic',cls:'p-alum',hp:3,tq:2},{id:'forged',lbl:'Forged',cls:'p-fg',hp:8,tq:6},{id:'ti',lbl:'Titanium',cls:'p-ti',hp:12,tq:8}];
+const MATS_ROTOR=[{id:'ci_r',lbl:'Cast iron',cls:'p-iron',hp:0,tq:0},{id:'chrome_r',lbl:'Chrome plated',cls:'p-alum',hp:5,tq:3},{id:'ceramic_r',lbl:'Ceramic coat',cls:'p-cer',hp:10,tq:6},{id:'nikasil_r',lbl:'Nikasil',cls:'p-nik',hp:14,tq:8}];
+const MATS=[
+  {id:'block',lbl:'Engine block',opts:[{id:'ci',lbl:'Cast iron',cls:'p-iron',hp:0,tq:0},{id:'al',lbl:'Aluminum',cls:'p-alum',hp:2,tq:0},{id:'bal',lbl:'Billet alum.',cls:'p-alum',hp:4,tq:2}]},
+  {id:'pistons',lbl:'Pistons',dynamic:true,opts:MATS_PISTON},
+  {id:'rods',lbl:'Conrods',opts:[{id:'oem',lbl:'OEM steel',cls:'p-iron',hp:0,tq:0},{id:'hb',lbl:'H-beam',cls:'p-stl',hp:5,tq:4},{id:'ib',lbl:'I-beam',cls:'p-stl',hp:6,tq:4},{id:'ti',lbl:'Titanium',cls:'p-ti',hp:10,tq:7}]},
+  {id:'heads',lbl:'Cylinder heads',opts:[{id:'ci',lbl:'Cast iron',cls:'p-iron',hp:0,tq:0},{id:'al',lbl:'Alum. stock',cls:'p-alum',hp:3,tq:2},{id:'pt',lbl:'Ported alum.',cls:'p-alum',hp:10,tq:7},{id:'cnc',lbl:'CNC ported',cls:'p-alum',hp:18,tq:12},{id:'tiv',lbl:'Ti valves',cls:'p-ti',hp:22,tq:14}]},
+  {id:'crank',lbl:'Crankshaft',opts:[{id:'cast',lbl:'Cast steel',cls:'p-iron',hp:0,tq:0},{id:'fg',lbl:'Forged steel',cls:'p-fg',hp:4,tq:5},{id:'blt',lbl:'Billet steel',cls:'p-stl',hp:8,tq:9},{id:'bti',lbl:'Billet Ti',cls:'p-ti',hp:12,tq:11}]},
+  {id:'vt',lbl:'Valvetrain',opts:[{id:'stk',lbl:'Stock cams',cls:'p-iron',hp:0,tq:0},{id:'s1',lbl:'Stage 1',cls:'p-alum',hp:12,tq:8},{id:'s2',lbl:'Stage 2',cls:'p-fg',hp:22,tq:14},{id:'tir',lbl:'Ti retainers',cls:'p-ti',hp:8,tq:4}]},
+  {id:'hg',lbl:'Head gaskets',opts:[{id:'oem',lbl:'OEM',cls:'p-iron',hp:0,tq:0},{id:'mls',lbl:'MLS steel',cls:'p-stl',hp:2,tq:2},{id:'cu',lbl:'Copper',cls:'p-fg',hp:5,tq:4},{id:'cer',lbl:'Ceramic',cls:'p-cer',hp:7,tq:5}]},
+  {id:'intake',lbl:'Intake manifold',opts:[{id:'ci',lbl:'Cast iron',cls:'p-iron',hp:0,tq:0},{id:'al',lbl:'Aluminum',cls:'p-alum',hp:6,tq:4},{id:'cf',lbl:'Carbon fiber',cls:'p-cf',hp:10,tq:6}]},
+  {id:'exh',lbl:'Exhaust mani.',opts:[{id:'ci',lbl:'Cast iron',cls:'p-iron',hp:0,tq:0},{id:'sth',lbl:'Steel headers',cls:'p-stl',hp:8,tq:6},{id:'ss',lbl:'Stainless',cls:'p-alum',hp:12,tq:8},{id:'inc',lbl:'Inconel',cls:'p-ti',hp:16,tq:10}]},
+  {id:'brg',lbl:'Bearings',opts:[{id:'oem',lbl:'OEM',cls:'p-iron',hp:0,tq:0},{id:'coat',lbl:'Coated',cls:'p-alum',hp:2,tq:1},{id:'tri',lbl:'Tri-metal',cls:'p-stl',hp:4,tq:3}]},
+];
+
+const TAG={jdm:'JDM',aus:'Aussie',am:'American',eu:'European',turbo:'Turbo/SC',custom:'Custom'};
+activeCat=Object.keys(ENGINES)[0];
+
+// ── Save slots ────────────────────────────────────────────────────────────────
+function getBuildState(){
+  return{
+    make:selMake,model:selModel,eng:selEng,mats:{...selMats},fi:fiUnits.map(u=>({...u})),
+    tune:{...tuneVals},fuel:fuelType,fuelMode,frontAero:selFrontAero,rearAero:selRearAero,
+    tyre:selTyre,customEng:customEng?{...customEng}:null,customEngActive,
+    modHp:lastModHp,modTq:lastModTq,config:selConfig
+  };
+}
+
+function getSlots(){
+  try{const d=JSON.parse(localStorage.getItem('eng_builder_slots')||'{}');return d;}catch(e){return{};}
+}
+function saveSlots(s){try{localStorage.setItem('eng_builder_slots',JSON.stringify(s));}catch(e){}}
+
+function saveToSlot(idx){
+  const name=prompt(`Name for build slot ${idx+1}:`,`Build ${idx+1}`);
+  if(!name)return;
+  const slots=getSlots();
+  slots[idx]={name,build:getBuildState(),date:new Date().toLocaleDateString()};
+  saveSlots(slots);renderSaveSlots();
+}
+
+function loadFromSlot(idx){
+  const slots=getSlots();const s=slots[idx];if(!s)return;
+  const b=s.build;
+  selMake=b.make;selModel=b.model;selEng=b.eng;selMats=b.mats||{};
+  fiUnits=b.fi||[];tuneVals=b.tune||{};fuelType=b.fuel||'95';
+  fuelMode=b.fuelMode||'efi';selFrontAero=b.frontAero||'none';selRearAero=b.rearAero||'none';
+  selTyre=b.tyre||'street';customEng=b.customEng||null;customEngActive=!!b.customEngActive;selConfig=b.config||'v8';
+  document.getElementById('btn-efi').classList.toggle('on',fuelMode==='efi');
+  document.getElementById('btn-carb').classList.toggle('on',fuelMode==='carb');
+  // update make/model selects
+  const ms=document.getElementById('sel-make');ms.value=selMake;
+  updateModels(true);
+  setTimeout(()=>{
+    const ms2=document.getElementById('sel-model');ms2.value=selModel;
+    buildFuelPills();buildConfigGrid();buildTuneSliders();renderFI();buildAeroLists();renderSaveSlots();
+    loadEngines();
+  },50);
+}
+
+function deleteSlot(idx){
+  if(!confirm('Delete this save slot?'))return;
+  const slots=getSlots();delete slots[idx];saveSlots(slots);renderSaveSlots();
+}
+
+function renderSaveSlots(){
+  const slots=getSlots();
+  const c=document.getElementById('save-slots');c.innerHTML='';
+  for(let i=0;i<MAX_SLOTS;i++){
+    const s=slots[i];
+    const div=document.createElement('div');div.className='save-slot'+(s?' filled':'');
+    if(s){
+      div.innerHTML=`<div class="slot-name">💾 ${s.name}</div><div class="slot-sub">${s.build.make||''} ${s.build.model||''}</div><div class="slot-sub">${s.build.modHp||0} hp · ${s.date||''}</div><div class="slot-actions"><button class="add-btn" onclick="loadFromSlot(${i})">Load</button><button class="rem-btn" onclick="deleteSlot(${i})">Delete</button></div>`;
+    } else {
+      div.innerHTML=`<div class="slot-name" style="color:var(--tx2)">Slot ${i+1}</div><div class="slot-sub" style="color:var(--tx2)">Empty</div><div class="slot-actions"><button class="add-btn" onclick="saveToSlot(${i})">Save current build</button></div>`;
+    }
+    c.appendChild(div);
+  }
+}
+
+// ── Aero ──────────────────────────────────────────────────────────────────────
+function buildAeroLists(){
+  const fc=document.getElementById('front-aero-list');fc.innerHTML='';
+  FRONT_AERO.forEach(a=>{
+    const btn=document.createElement('button');btn.className='aero-item'+(selFrontAero===a.id?' on':'');
+    btn.innerHTML=`<div class="aero-name">${a.name}</div><div class="aero-sub">${a.downforce>0?'+'+a.downforce+' kg DF':'No downforce'} · ${a.drag>0?'+'+a.drag+' kg drag':''}</div><div class="aero-sub" style="font-style:italic">${a.note}</div>`;
+    btn.onclick=()=>{selFrontAero=a.id;buildAeroLists();updateAeroStats();updateResults();};
+    fc.appendChild(btn);
+  });
+  const rc=document.getElementById('rear-aero-list');rc.innerHTML='';
+  REAR_AERO.forEach(a=>{
+    const btn=document.createElement('button');btn.className='aero-item'+(selRearAero===a.id?' on':'');
+    btn.innerHTML=`<div class="aero-name">${a.name}</div><div class="aero-sub">${a.downforce>0?'+'+a.downforce+' kg DF':'No downforce'} · ${a.drag>0?'+'+a.drag+' kg drag':''}</div><div class="aero-sub" style="font-style:italic">${a.note}</div>`;
+    btn.onclick=()=>{selRearAero=a.id;buildAeroLists();updateAeroStats();updateResults();};
+    rc.appendChild(btn);
+  });
+  const tc=document.getElementById('tyre-list');tc.innerHTML='';
+  TYRES.forEach(t=>{
+    const btn=document.createElement('button');btn.className='tyre-item'+(selTyre===t.id?' on':'');
+    btn.innerHTML=`<div class="aero-name">${t.name}</div><div class="aero-sub">Traction: ${(t.traction*100).toFixed(0)}% · Lap mod: ${t.lapMod>=0?'+':''}${t.lapMod}%</div><div class="aero-sub" style="font-style:italic">${t.note}</div>`;
+    btn.onclick=()=>{selTyre=t.id;buildAeroLists();updateAeroStats();updateResults();};
+    tc.appendChild(btn);
+  });
+  updateAeroStats();
+}
+
+function updateAeroStats(){
+  const fa=FRONT_AERO.find(a=>a.id===selFrontAero)||FRONT_AERO[0];
+  const ra=REAR_AERO.find(a=>a.id===selRearAero)||REAR_AERO[0];
+  const ty=TYRES.find(t=>t.id===selTyre)||TYRES[0];
+  const totalDF=fa.downforce+ra.downforce;
+  const totalDrag=fa.drag+ra.drag;
+  const totalHpPenalty=fa.hpPenalty+ra.hpPenalty+Math.abs(ty.hpMod);
+  document.getElementById('aero-stats').innerHTML=`
+    <div class="stat-card"><div class="stat-val">${totalDF}</div><div class="stat-lbl">Total downforce (kg)</div></div>
+    <div class="stat-card"><div class="stat-val">${totalDrag}</div><div class="stat-lbl">Total aero drag (kg)</div></div>
+    <div class="stat-card"><div class="stat-val">${(ty.traction*100).toFixed(0)}%</div><div class="stat-lbl">Tyre traction</div></div>
+    <div class="stat-card"><div class="stat-val">-${totalHpPenalty}</div><div class="stat-lbl">HP penalty</div></div>
+  `;
+  document.getElementById('aero-notes').innerHTML=`<strong>Front:</strong> ${fa.name} (+${fa.downforce}kg DF, +${fa.drag}kg drag)<br><strong>Rear:</strong> ${ra.name} (+${ra.downforce}kg DF, +${ra.drag}kg drag)<br><strong>Tyres:</strong> ${ty.name} — traction ${(ty.traction*100).toFixed(0)}%`;
+  document.getElementById('aero-stats-card').style.display='block';
+}
+
+function getAeroBonus(){
+  const fa=FRONT_AERO.find(a=>a.id===selFrontAero)||FRONT_AERO[0];
+  const ra=REAR_AERO.find(a=>a.id===selRearAero)||REAR_AERO[0];
+  const ty=TYRES.find(t=>t.id===selTyre)||TYRES[0];
+  return{hpPenalty:fa.hpPenalty+ra.hpPenalty,tractionBonus:ty.traction,tyreHpMod:ty.hpMod||0};
+}
+
+// ── Fuel pills ────────────────────────────────────────────────────────────────
+function buildFuelPills(){
+  const c=document.getElementById('fuel-pills');c.innerHTML='';
+  FUEL_TYPES.forEach(f=>{const p=document.createElement('span');p.className='fuel-pill '+f.cls+(fuelType===f.id?' on':'');p.textContent=f.lbl;p.onclick=()=>{fuelType=f.id;buildFuelPills();updateResults();};c.appendChild(p);});
+}
+
+function buildConfigGrid(){
+  const g=document.getElementById('config-grid');g.innerHTML='';
+  CONFIGS.forEach(c=>{const btn=document.createElement('button');btn.className='config-btn'+(selConfig===c.id?' on':'');btn.textContent=c.lbl;btn.onclick=()=>{selConfig=c.id;buildConfigGrid();calcDisp();};g.appendChild(btn);});
+}
+
+function calcDisp(){
+  const bore=parseFloat(document.getElementById('ce-bore').value)||87;
+  const stroke=parseFloat(document.getElementById('ce-stroke').value)||84;
+  const cr=parseFloat(document.getElementById('ce-cr').value)||10.5;
+  const cfg=CONFIGS.find(c=>c.id===selConfig)||CONFIGS[4];
+  const ncyl=cfg.cyl||2;
+  const cc=Math.round(Math.PI/4*bore*bore*stroke*ncyl/1000);
+  const ci=Math.round(cc*0.06102);
+  const litres=(cc/1000).toFixed(2);
+  const bmep=cfg.cyl===0?1100:900;
+  const estHp=Math.round(cc*bmep/90000*(cr/10.5)*0.85);
+  document.getElementById('disp-cc').textContent=cc.toLocaleString();
+  document.getElementById('disp-ci').textContent=ci;
+  document.getElementById('disp-l').textContent=litres;
+  document.getElementById('est-hp').textContent=estHp;
+}
+
+function applyCustomEngine(){
+  const bore=parseFloat(document.getElementById('ce-bore').value)||87;
+  const stroke=parseFloat(document.getElementById('ce-stroke').value)||84;
+  const cr=parseFloat(document.getElementById('ce-cr').value)||10.5;
+  const redline=parseInt(document.getElementById('ce-redline').value)||7500;
+  const cfg=CONFIGS.find(c=>c.id===selConfig)||CONFIGS[4];
+  const ncyl=cfg.cyl||2;
+  const cc=Math.round(Math.PI/4*bore*bore*stroke*ncyl/1000);
+  const bmep=cfg.cyl===0?1100:900;
+  const estHp=Math.round(cc*bmep/90000*(cr/10.5)*0.85);
+  const estTq=Math.round(estHp*7127/redline);
+  const name=document.getElementById('ce-name').value||`Custom ${cfg.lbl} ${(cc/1000).toFixed(1)}L`;
+  customEng={id:'custom',name,hp:estHp,tq:estTq,disp:(cc/1000).toFixed(1)+'L',cyl:cfg.cyl,tag:'custom',note:`${bore}mm bore / ${stroke}mm stroke / ${cr}:1 CR`,redline,cc,cr,cfg:selConfig};
+  customEngActive=true;selEng='custom';
+  document.getElementById('gr-redline').value=redline;
+  updateResults();alert(`Applied: ${name}\nEst. ${estHp} hp / ${estTq} Nm`);
+}
+function clearCustomEngine(){customEngActive=false;customEng=null;if(selEng==='custom'){selEng=CARS[selMake]?.[selModel]?.sEng||null;}updateResults();}
+
+// ── Tune ──────────────────────────────────────────────────────────────────────
+function getTuneBonus(){const defs=fuelMode==='efi'?TUNE_EFI:TUNE_CARB;return defs.reduce((s,t)=>s+(tuneVals[t.id]!==undefined?t.hpFn(tuneVals[t.id]):0),0);}
+function getFuelBonus(){const f=FUEL_TYPES.find(x=>x.id===fuelType);return f?f.hpMod:0;}
+
+function buildTuneSliders(){
+  const rows=document.getElementById('tune-rows');rows.innerHTML='';
+  const defs=fuelMode==='efi'?TUNE_EFI:TUNE_CARB;
+  defs.forEach(t=>{
+    if(tuneVals[t.id]===undefined)tuneVals[t.id]=t.val;
+    const row=document.createElement('div');row.className='sl-row';
+    const lbl=document.createElement('div');lbl.className='sl-lbl';lbl.textContent=t.lbl;
+    const sl=document.createElement('input');sl.type='range';sl.min=t.min;sl.max=t.max;sl.step=t.step;sl.value=tuneVals[t.id];sl.style.width='100%';
+    const vd=document.createElement('div');vd.className='sl-val';vd.textContent=t.fmt(tuneVals[t.id])+t.unit;
+    sl.addEventListener('input',()=>{tuneVals[t.id]=parseFloat(sl.value);vd.textContent=t.fmt(parseFloat(sl.value))+t.unit;updateResults();});
+    row.appendChild(lbl);row.appendChild(sl);row.appendChild(vd);rows.appendChild(row);
+  });
+  document.getElementById('tune-sec').style.display='block';
+}
+
+// ── FI ────────────────────────────────────────────────────────────────────────
+function addFI(type){const pool=type==='turbo'?TURBO_SIZES:SC_SIZES;fiUnits.push({type,selectedId:pool[0].id});renderFI();updateResults();}
+function removeFI(idx){fiUnits.splice(idx,1);renderFI();updateResults();}
+function clearFI(){fiUnits=[];renderFI();updateResults();}
+
+function renderFI(){
+  const none=document.getElementById('fi-none');const list=document.getElementById('fi-list');const cards=document.getElementById('fi-cards');
+  if(!fiUnits.length){none.style.display='block';list.style.display='none';return;}
+  none.style.display='none';list.style.display='block';cards.innerHTML='';
+  fiUnits.forEach((u,idx)=>{
+    const pool=u.type==='turbo'?TURBO_SIZES:SC_SIZES;const sel=pool.find(x=>x.id===u.selectedId)||pool[0];
+    const card=document.createElement('div');card.className='fi-card';
+    card.innerHTML=`<div style="margin-bottom:5px"><span class="fi-badge ${u.type==='turbo'?'badge-turbo':'badge-sc'}">${u.type==='turbo'?'Turbo':'SC'} ${idx+1}</span></div><select style="width:100%;font-size:12px;margin-bottom:5px"></select><div style="font-size:11px;color:var(--tx2)">+${sel.hpAdd} hp / +${sel.tqAdd} Nm</div><div style="font-size:11px;color:var(--tx2);font-style:italic">${sel.note}</div><button class="rem-btn" style="margin-top:7px" onclick="removeFI(${idx})">Remove</button>`;
+    const selEl=card.querySelector('select');pool.forEach(o=>{const opt=document.createElement('option');opt.value=o.id;opt.textContent=o.name;opt.selected=o.id===u.selectedId;selEl.appendChild(opt);});
+    selEl.addEventListener('change',()=>{fiUnits[idx].selectedId=selEl.value;renderFI();updateResults();});
+    cards.appendChild(card);
+  });
+  const tHp=fiUnits.reduce((s,u)=>{const pool=u.type==='turbo'?TURBO_SIZES:SC_SIZES;return s+(pool.find(x=>x.id===u.selectedId)||pool[0]).hpAdd;},0);
+  const tTq=fiUnits.reduce((s,u)=>{const pool=u.type==='turbo'?TURBO_SIZES:SC_SIZES;return s+(pool.find(x=>x.id===u.selectedId)||pool[0]).tqAdd;},0);
+  const turbos=fiUnits.filter(x=>x.type==='turbo').length,scs=fiUnits.filter(x=>x.type==='sc').length;
+  const conf=turbos===1&&scs===0?'Single turbo':turbos===2&&scs===0?'Twin turbo':turbos>=3&&scs===0?turbos+'-turbo':scs>=1&&turbos===0?scs+'× SC':turbos>0&&scs>0?'Turbo + SC':'Multi';
+  document.getElementById('fi-summary').innerHTML=`<strong>${conf}</strong> — FI: +${rawP(tHp)} ${pUnit()} / +${rawT(tTq)} ${tUnit()}`;
+}
+function getFIBonus(){return fiUnits.reduce((a,u)=>{const pool=u.type==='turbo'?TURBO_SIZES:SC_SIZES;const s=pool.find(x=>x.id===u.selectedId)||pool[0];a.hp+=s.hpAdd;a.tq+=s.tqAdd;return a;},{hp:0,tq:0});}
+
+// ── Materials ─────────────────────────────────────────────────────────────────
+function isRotary(){return findEng(selEng)?.cyl===0;}
+function loadMaterials(){
+  const rotary=isRotary();const rows=document.getElementById('mat-rows');rows.innerHTML='';
+  MATS.forEach(m=>{
+    let opts=m.opts;
+    if(m.dynamic){opts=rotary?MATS_ROTOR:MATS_PISTON;m.lbl=rotary?'Rotor housing':'Pistons';if(selMats[m.id]&&!opts.find(o=>o.id===selMats[m.id]))selMats[m.id]=opts[0].id;}
+    if(!selMats[m.id])selMats[m.id]=opts[0].id;
+    const row=document.createElement('div');row.className='mat-row';
+    const lbl=document.createElement('div');lbl.className='mat-lbl';lbl.textContent=m.lbl;
+    if(rotary&&(m.id==='rods'||m.id==='vt')){const na=document.createElement('div');na.style.cssText='font-size:11px;color:var(--tx2);font-style:italic';na.textContent='N/A — rotary';row.appendChild(lbl);row.appendChild(na);rows.appendChild(row);return;}
+    const pills=document.createElement('div');pills.style.cssText='display:flex;flex-wrap:wrap;';
+    opts.forEach(o=>{const p=document.createElement('span');p.className='pill '+o.cls+(selMats[m.id]===o.id?' on':'');p.title=o.lbl;p.textContent=o.lbl;p.onclick=()=>{selMats[m.id]=o.id;loadMaterials();updateResults();};pills.appendChild(p);});
+    row.appendChild(lbl);row.appendChild(pills);rows.appendChild(row);
+  });
+  document.getElementById('mat-sec').style.display='block';
+}
+
+function getMatBonus(){
+  const rotary=isRotary();let hp=0,tq=0,fx=[];
+  MATS.forEach(m=>{
+    if(rotary&&(m.id==='rods'||m.id==='vt'))return;
+    let opts=m.opts;if(m.dynamic)opts=rotary?MATS_ROTOR:MATS_PISTON;
+    const o=opts.find(x=>x.id===selMats[m.id]);
+    if(o&&(o.hp||o.tq)){hp+=o.hp;tq+=o.tq;fx.push(`<span style="font-weight:500">${m.lbl}</span>: +${rawP(o.hp)} ${pUnit()} (${o.lbl})`);}
+  });
+  return{hp,tq,fx};
+}
+
+// ── Engine find ────────────────────────────────────────────────────────────────
+function findEng(id){
+  if(id==='custom'&&customEng)return customEng;
+  for(const cat of Object.values(ENGINES)){const f=cat.find(e=>e.id===id);if(f)return f;}
+  return Object.values(ENGINES)[0][0];
+}
+
+// ── Dyno curves ────────────────────────────────────────────────────────────────
+function genDynoCurve(peakHp,peakTq,cyl,maxRpm,boostBias){
+  const pts=[];const rpmStart=800;const step=(maxRpm-rpmStart)/49;
+  for(let i=0;i<50;i++){
+    const t=i/49;let hp,tq;const isRot=cyl===0;
+    if(isRot){tq=peakTq*(0.5+0.5*Math.sin(t*Math.PI));hp=peakHp*(Math.pow(t,0.4)*Math.pow(1-t,0.15)*4.5);}
+    else if(boostBias>5){tq=peakTq*(0.3+0.7*(1-Math.exp(-t*4)))*(1-Math.pow(t,3)*0.3);hp=peakHp*(Math.pow(t,0.3)*(1-Math.pow(t,2.5)*0.25));}
+    else{tq=peakTq*(0.55+0.45*Math.sin(t*Math.PI*0.9));hp=peakHp*(Math.pow(t,0.5)*(1-Math.pow(Math.max(0,t-0.75),2)*2));}
+    pts.push({rpm:Math.round(rpmStart+i*step),hp:Math.max(0,Math.round(hp)),tq:Math.max(0,Math.round(tq))});
+  }
+  return pts;
+}
+
+// ── Main update ────────────────────────────────────────────────────────────────
+function updateResults(){
+  const cd=CARS[selMake]?.[selModel];if(!cd&&!customEngActive)return;
+  const eng=findEng(selEng||(cd?.sEng));if(!eng)return;
+  const mb=getMatBonus();const tb=getTuneBonus();const fib=getFIBonus();const fb=getFuelBonus();
+  const aero=getAeroBonus();
+  const fuelPenalty=fuelMode==='carb'?-12:0;
+  const modHp=Math.max(10,eng.hp+mb.hp+tb+fib.hp+fb+fuelPenalty-aero.hpPenalty+aero.tyreHpMod);
+  const modTq=Math.max(10,eng.tq+mb.tq+Math.round(tb*0.85)+fib.tq+fuelPenalty);
+  const sHp=cd?cd.sHp:eng.hp;const sTq=cd?cd.sTq:eng.tq;
+  lastModHp=modHp;lastModTq=modTq;lastEng=eng;
+  const dHp=rawP(modHp)-rawP(sHp);const dTq=rawT(modTq)-rawT(sTq);
+  const pct=Math.round((modHp/sHp-1)*100);
+  const fuelLbl=FUEL_TYPES.find(x=>x.id===fuelType)?.lbl||fuelType;
+  const fa=FRONT_AERO.find(a=>a.id===selFrontAero)||FRONT_AERO[0];
+  const ra=REAR_AERO.find(a=>a.id===selRearAero)||REAR_AERO[0];
+  const ty=TYRES.find(t=>t.id===selTyre)||TYRES[0];
+
+  document.getElementById('stat-cards').innerHTML=`
+    <div class="stat-card"><div class="stat-val">${rawP(modHp)}</div><div class="stat-lbl">${pLbl()}</div><div class="stat-d ${dHp>0?'pos':dHp<0?'neg':'neu'}">${dHp>=0?'+':''}${dHp} ${pUnit()}</div></div>
+    <div class="stat-card"><div class="stat-val">${rawT(modTq)}</div><div class="stat-lbl">${unitMode==='metric'?'Torque (Nm)':'Torque (lb-ft)'}</div><div class="stat-d ${dTq>0?'pos':dTq<0?'neg':'neu'}">${dTq>=0?'+':''}${dTq} ${tUnit()}</div></div>
+    <div class="stat-card"><div class="stat-val">${eng.disp}</div><div class="stat-lbl">Displacement</div><div class="stat-d neu">${eng.cyl===0?'Rotary':eng.cyl+' cyl'}</div></div>
+    <div class="stat-card"><div class="stat-val">${pct>=0?'+':''}${pct}%</div><div class="stat-lbl">vs stock</div><div class="stat-d ${pct>0?'pos':pct<0?'neg':'neu'}">${rawP(modHp)} ${pUnit()}</div></div>
+    <div class="stat-card"><div class="stat-val" style="font-size:12px">${fa.name.split(' ').slice(0,3).join(' ')}</div><div class="stat-lbl">Front aero</div><div class="stat-d neu">+${fa.downforce}kg DF</div></div>
+    <div class="stat-card"><div class="stat-val" style="font-size:12px">${ra.name.split(' ').slice(0,3).join(' ')}</div><div class="stat-lbl">Rear wing</div><div class="stat-d neu">+${ra.downforce}kg DF</div></div>
+    <div class="stat-card"><div class="stat-val" style="font-size:12px">${ty.name.split(' ').slice(0,2).join(' ')}</div><div class="stat-lbl">Tyres</div><div class="stat-d neu">${(ty.traction*100).toFixed(0)}% traction</div></div>
+    <div class="stat-card"><div class="stat-val" style="font-size:12px">${fuelLbl}</div><div class="stat-lbl">Fuel</div><div class="stat-d ${fb>0?'pos':fb<0?'neg':'neu'}">${fb>=0?'+':''}${fb} hp</div></div>
+  `;
+
+  const maxHp=Math.max(sHp,modHp,1);
+  document.getElementById('bar-s').style.width=Math.round(sHp/maxHp*100)+'%';
+  document.getElementById('bar-m').style.width=Math.round(modHp/maxHp*100)+'%';
+  document.getElementById('bar-s-lbl').textContent=`${rawP(sHp)} ${pUnit()} (stock)`;
+  document.getElementById('bar-m-lbl').textContent=`${rawP(modHp)} ${pUnit()}`;
+  document.getElementById('mat-fx').innerHTML=mb.fx.length?'<strong style="font-size:12px;display:block;margin-bottom:3px">Material gains</strong>'+mb.fx.join('<br>'):'<span style="color:var(--tx2)">All OEM materials.</span>';
+  document.getElementById('results-sec').style.display='block';
+
+  const maxRpm=eng.cyl===0?9000:(eng.cyl<=4?8000:7500);
+  const boostBias=(tuneVals['boost']||0)+fib.hp/6.5;
+  const sCurve=genDynoCurve(sHp,sTq,eng.cyl,maxRpm,0);
+  const mCurve=genDynoCurve(modHp,modTq,eng.cyl,maxRpm,boostBias);
+  dynoCurveCache={eng,sCurve,mCurve,modHp,modTq};
+
+  if(currentTab==='drag')calcDrag();
+  if(currentTab==='gears'){calcGears();calcPTW();}
+  if(currentTab==='dyno'){drawStaticDyno(sCurve,mCurve);initLiveDyno(mCurve,eng);}
+  if(currentTab==='aero')updateAeroStats();
+}
+
+// ── Drag ──────────────────────────────────────────────────────────────────────
+function calcDrag(){
+  if(!lastModHp)return;
+  const weight=parseFloat(document.getElementById('drag-weight').value)||1400;
+  const driver=parseFloat(document.getElementById('drag-driver').value)||80;
+  const driveLoss=parseFloat(document.getElementById('drag-drive').value)||0.15;
+  const traction=parseFloat(document.getElementById('drag-traction').value)||0.85;
+  const ty=TYRES.find(t=>t.id===selTyre)||TYRES[0];
+  const effectiveTraction=traction*ty.traction;
+  const fa=FRONT_AERO.find(a=>a.id===selFrontAero)||FRONT_AERO[0];
+  const ra=REAR_AERO.find(a=>a.id===selRearAero)||REAR_AERO[0];
+  const totalDF=fa.downforce+ra.downforce;
+  const totalMass=weight+driver;
+  const whp=Math.round(lastModHp*(1-driveLoss));
+  const wTq=Math.round(lastModTq*(1-driveLoss));
+  const et60=parseFloat((1.55*(totalMass/(whp*effectiveTraction*0.85))**0.333).toFixed(2));
+  const et330=parseFloat((et60*3.2).toFixed(2));
+  const et660=parseFloat((et60*5.8).toFixed(2));
+  const et1320=parseFloat((et60*9.8).toFixed(2));
+  const trapSpeed=Math.round(Math.sqrt(whp*totalMass*0.00185)*3.6*effectiveTraction);
+  const zeroTo100=parseFloat((totalMass/(whp*14.5)*10*(1+(1-effectiveTraction)*0.5)).toFixed(2));
+  const launchG=(wTq*effectiveTraction*0.7/(totalMass*9.81*0.35)).toFixed(2);
+  const dragClass=et1320<9?'World record territory':et1320<10?'Pro Stock':et1320<11?'Drag radial / serious street':et1320<12?'High 11s — quick street':et1320<13?'12s — modified street':et1320<14?'13s — hot street car':'14s+ — daily driver';
+
+  document.getElementById('drag-stats').innerHTML=`
+    <div class="stat-card"><div class="stat-val">${et1320}s</div><div class="stat-lbl">1/4 mile ET</div></div>
+    <div class="stat-card"><div class="stat-val">${trapSpeed} km/h</div><div class="stat-lbl">Trap speed</div></div>
+    <div class="stat-card"><div class="stat-val">${et660}s</div><div class="stat-lbl">1/8 mile ET</div></div>
+    <div class="stat-card"><div class="stat-val">${et60}s</div><div class="stat-lbl">60 ft time</div></div>
+    <div class="stat-card"><div class="stat-val">${zeroTo100}s</div><div class="stat-lbl">0–100 km/h</div></div>
+    <div class="stat-card"><div class="stat-val">${launchG}g</div><div class="stat-lbl">Launch force</div></div>
+  `;
+  document.getElementById('drag-breakdown').innerHTML=`<div class="drag-result"><div style="display:flex;justify-content:space-between;align-items:center"><span style="font-size:13px;font-weight:500">${et1320}s @ ${trapSpeed} km/h</span><span style="font-size:11px;color:var(--tx2)">${dragClass}</span></div><div style="font-size:12px;color:var(--tx2);margin-top:4px">Wheel HP: ${whp} · Total mass: ${totalMass} kg · Traction: ${(effectiveTraction*100).toFixed(0)}% · Downforce: ${totalDF} kg</div><div class="drag-bar-wrap"><div class="drag-bar-fill" style="width:${Math.min(100,Math.round((16-et1320)/7*100))}%;background:linear-gradient(90deg,#185FA5,#1D9E75)"></div></div></div>`;
+
+  const distances=[0,60,330,660,1000,1320];
+  const speeds=[0,Math.round(trapSpeed*0.35),Math.round(trapSpeed*0.65),Math.round(trapSpeed*0.80),Math.round(trapSpeed*0.90),trapSpeed];
+  const cc=chartColors();
+  if(dragChart)dragChart.destroy();
+  const ctx=document.getElementById('drag-chart').getContext('2d');
+  dragChart=new Chart(ctx,{type:'line',data:{labels:distances,datasets:[{label:'Speed (km/h)',data:speeds,borderColor:'#185FA5',borderWidth:2.5,pointRadius:4,pointBackgroundColor:'#185FA5',tension:0.4,fill:true,backgroundColor:'rgba(24,95,165,0.08)'}]},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false},tooltip:{backgroundColor:cc.bg,titleColor:cc.tx,bodyColor:cc.tx,borderColor:cc.ax,borderWidth:0.5,callbacks:{title:c=>'Distance: '+c[0].label+'ft',label:c=>`Speed: ${Math.round(c.parsed.y)} km/h`}}},scales:{x:{ticks:{color:cc.tx,font:{size:11}},grid:{color:cc.grid},border:{color:cc.ax},title:{display:true,text:'Distance (feet)',color:cc.tx,font:{size:11}}},y:{ticks:{color:'#185FA5',font:{size:11}},grid:{color:cc.grid},border:{color:cc.ax},title:{display:true,text:'Speed (km/h)',color:'#185FA5',font:{size:11}}}}}});
+}
+
+// ── Gears ──────────────────────────────────────────────────────────────────────
+function addGear(){if(gearCount<10){gearCount++;gearRatios.push(Math.max(0.4,gearRatios[gearRatios.length-1]-0.15));renderGearInputs();calcGears();}}
+function removeGear(){if(gearCount>1){gearCount--;gearRatios.pop();renderGearInputs();calcGears();}}
+
+function renderGearInputs(){
+  const c=document.getElementById('gear-inputs');c.innerHTML='';
+  const g=document.createElement('div');g.style.cssText='display:grid;grid-template-columns:repeat(auto-fit,minmax(90px,1fr));gap:8px;';
+  for(let i=0;i<gearCount;i++){
+    const w=document.createElement('div');
+    w.innerHTML=`<div style="font-size:11px;color:var(--tx2);margin-bottom:3px">Gear ${i+1}</div><input type="number" value="${gearRatios[i].toFixed(2)}" min="0.3" max="6" step="0.01" style="width:100%" data-gear="${i}" oninput="gearRatios[this.dataset.gear]=parseFloat(this.value)||1;calcGears()">`;
+    g.appendChild(w);
+  }
+  c.appendChild(g);
+}
+
+function calcGears(){
+  const fd=parseFloat(document.getElementById('gr-final').value)||3.73;
+  const td=parseFloat(document.getElementById('gr-tyre').value)||660;
+  const rl=parseInt(document.getElementById('gr-redline').value)||7000;
+  const circ=Math.PI*td/1000;
+  const speeds=gearRatios.slice(0,gearCount).map(r=>Math.round(rl/(r*fd)*circ/60*3.6));
+  const cc=chartColors();
+  document.getElementById('gear-table').innerHTML='<div class="gear-row" style="font-weight:500;font-size:11px;color:var(--tx2)"><div>Gear</div><div>Ratio</div><div>Top speed</div><div>at redline</div></div>'+
+    gearRatios.slice(0,gearCount).map((r,i)=>`<div class="gear-row"><div style="font-weight:500">G${i+1}</div><div>${r.toFixed(2)}:1</div><div>${speeds[i]} km/h</div><div>${Math.round(speeds[i]*0.6214)} mph</div></div>`).join('');
+  if(gearChart)gearChart.destroy();
+  const ctx=document.getElementById('gear-chart').getContext('2d');
+  gearChart=new Chart(ctx,{type:'bar',data:{labels:Array.from({length:gearCount},(_,i)=>'G'+(i+1)),datasets:[{label:'Speed (km/h)',data:speeds,backgroundColor:speeds.map((_,i)=>`hsl(${210+i*15},70%,${isDark()?55:45}%)`),borderRadius:4}]},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false},tooltip:{backgroundColor:cc.bg,titleColor:cc.tx,bodyColor:cc.tx,borderColor:cc.ax,borderWidth:0.5,callbacks:{label:c=>`${Math.round(c.parsed.y)} km/h (${Math.round(c.parsed.y*0.6214)} mph)`}}},scales:{x:{ticks:{color:cc.tx,font:{size:11}},grid:{color:cc.grid},border:{color:cc.ax}},y:{ticks:{color:cc.tx,font:{size:11}},grid:{color:cc.grid},border:{color:cc.ax},title:{display:true,text:'km/h at redline',color:cc.tx,font:{size:11}}}}}});
+  calcPTW();
+}
+
+function calcPTW(){
+  const weight=parseFloat(document.getElementById('ptw-weight').value)||1400;
+  const driver=parseFloat(document.getElementById('ptw-driver').value)||80;
+  const total=weight+driver;const hp=lastModHp||300;
+  const kw=hpToKw(hp);
+  const ptwHp=(hp/total*1000).toFixed(1);
+  const ptwKw=(kw/total*1000).toFixed(1);
+  const kgPHp=(total/hp).toFixed(2);
+  document.getElementById('ptw-stats').innerHTML=`<div class="stat-card"><div class="stat-val">${ptwHp}</div><div class="stat-lbl">hp / tonne</div></div><div class="stat-card"><div class="stat-val">${ptwKw}</div><div class="stat-lbl">kW / tonne</div></div><div class="stat-card"><div class="stat-val">${kgPHp}</div><div class="stat-lbl">kg per hp</div></div><div class="stat-card"><div class="stat-val">${total}</div><div class="stat-lbl">total weight (kg)</div></div>`;
+  const refs=[{name:'Toyota Camry',ptw:90,col:'#D3D1C7'},{name:'Patrol GU ZD30',ptw:84,col:'#C0DD97'},{name:'Patrol Y62 V8',ptw:195,col:'#B5D4F4'},{name:'Commodore SS',ptw:185,col:'#C0DD97'},{name:'Nissan GT-R R35',ptw:310,col:'#85B7EB'},{name:'This build',ptw:parseFloat(ptwHp),col:'#185FA5'},{name:'Porsche 911 TT S',ptw:390,col:'#FAC775'},{name:'Bugatti Chiron',ptw:530,col:'#9FE1CB'}].sort((a,b)=>a.ptw-b.ptw);
+  const maxPtw=Math.max(...refs.map(r=>r.ptw),1);
+  document.getElementById('ptw-compare').innerHTML='<div class="sec-lbl" style="margin-bottom:8px">Comparison</div>'+refs.map(r=>`<div style="margin-bottom:8px"><div style="display:flex;justify-content:space-between;font-size:12px;margin-bottom:3px"><span style="font-weight:${r.name==='This build'?500:400}">${r.name}</span><span style="color:var(--tx2)">${Math.round(r.ptw)} hp/t</span></div><div class="ptw-meter"><div class="ptw-fill" style="width:${Math.round(r.ptw/maxPtw*100)}%;background:${r.col}"></div></div></div>`).join('');
+}
+
+// ── Dyno charts ────────────────────────────────────────────────────────────────
+function drawStaticDyno(sCurve,mCurve){
+  const cc=chartColors();
+  if(staticChart)staticChart.destroy();
+  const ctx=document.getElementById('static-dyno').getContext('2d');
+  staticChart=new Chart(ctx,{type:'line',data:{labels:sCurve.map(p=>p.rpm),datasets:[
+    {label:'Stock HP',data:sCurve.map(p=>rawP(p.hp)),borderColor:'#888780',borderWidth:2,pointRadius:0,tension:0.4,yAxisID:'yP'},
+    {label:'Mod HP',data:mCurve.map(p=>rawP(p.hp)),borderColor:'#185FA5',borderWidth:2.5,pointRadius:0,tension:0.4,borderDash:[6,3],yAxisID:'yP'},
+    {label:'Mod Tq',data:mCurve.map(p=>rawT(p.tq)),borderColor:'#1D9E75',borderWidth:2,pointRadius:0,tension:0.4,yAxisID:'yT'},
+    {label:'Stock Tq',data:sCurve.map(p=>rawT(p.tq)),borderColor:'#9FE1CB',borderWidth:1.5,pointRadius:0,tension:0.4,borderDash:[3,3],yAxisID:'yT'},
+  ]},options:{responsive:true,maintainAspectRatio:false,interaction:{mode:'index',intersect:false},plugins:{legend:{display:false},tooltip:{backgroundColor:cc.bg,titleColor:cc.tx,bodyColor:cc.tx,borderColor:cc.ax,borderWidth:0.5,callbacks:{label:c=>`${c.dataset.label}: ${Math.round(c.parsed.y)} ${c.dataset.yAxisID==='yP'?pUnit():tUnit()}`}}},scales:{x:{ticks:{color:cc.tx,maxTicksLimit:8,font:{size:11}},grid:{color:cc.grid},border:{color:cc.ax},title:{display:true,text:'RPM',color:cc.tx,font:{size:11}}},yP:{position:'left',ticks:{color:'#185FA5',font:{size:11}},grid:{color:cc.grid},border:{color:cc.ax},title:{display:true,text:pUnit(),color:'#185FA5',font:{size:11}}},yT:{position:'right',ticks:{color:'#1D9E75',font:{size:11}},grid:{display:false},border:{color:cc.ax},title:{display:true,text:tUnit(),color:'#1D9E75',font:{size:11}}}}}});
+}
+
+function initLiveDyno(mCurve,eng){
+  const cc=chartColors();
+  if(liveChart)liveChart.destroy();
+  const ctx=document.getElementById('live-dyno').getContext('2d');
+  liveChart=new Chart(ctx,{type:'line',data:{labels:mCurve.map(p=>p.rpm),datasets:[
+    {label:'Live HP',data:mCurve.map(()=>null),borderColor:'#E24B4A',borderWidth:2.5,pointRadius:0,tension:0.4,fill:true,backgroundColor:'rgba(226,75,74,0.08)',yAxisID:'yP'},
+    {label:'Live Tq',data:mCurve.map(()=>null),borderColor:'#EF9F27',borderWidth:2,pointRadius:0,tension:0.4,yAxisID:'yT'},
+    {label:'Now',data:mCurve.map(()=>null),borderColor:'#E24B4A',borderWidth:0,pointRadius:8,pointBackgroundColor:'#E24B4A',pointBorderColor:'#fff',pointBorderWidth:2,showLine:false,yAxisID:'yP'},
+  ]},options:{responsive:true,maintainAspectRatio:false,animation:false,interaction:{mode:'index',intersect:false},plugins:{legend:{display:false}},scales:{x:{ticks:{color:cc.tx,maxTicksLimit:8,font:{size:11}},grid:{color:cc.grid},border:{color:cc.ax},title:{display:true,text:'RPM',color:cc.tx,font:{size:11}}},yP:{position:'left',min:0,ticks:{color:'#E24B4A',font:{size:11}},grid:{color:cc.grid},border:{color:cc.ax},title:{display:true,text:pUnit(),color:'#E24B4A',font:{size:11}}},yT:{position:'right',min:0,ticks:{color:'#EF9F27',font:{size:11}},grid:{display:false},border:{color:cc.ax},title:{display:true,text:tUnit(),color:'#EF9F27',font:{size:11}}}}}});
+}
+
+function onThrottle(val){
+  throttlePct=parseInt(val);
+  document.getElementById('throttle-pct').textContent=throttlePct+'%';
+  if(!dynoCurveCache)return;
+  const eng=dynoCurveCache.eng;
+  const maxRpm=eng.cyl===0?9000:(eng.cyl<=4?8000:7500);
+  const idleRpm=tuneVals['idle']||800;
+  const curRpm=Math.round(idleRpm+(maxRpm-idleRpm)*(throttlePct/100));
+  const idx=Math.min(49,Math.round((curRpm-800)/(maxRpm-800)*49));
+  const pt=dynoCurveCache.mCurve[Math.max(0,idx)];
+  document.getElementById('live-rpm').textContent=curRpm.toLocaleString();
+  document.getElementById('live-hp').textContent=rawP(pt.hp);
+  document.getElementById('live-tq').textContent=rawT(pt.tq);
+  document.getElementById('live-hp-lbl').textContent=pUnit()+' at RPM';
+  document.getElementById('live-tq-lbl').textContent=tUnit()+' at RPM';
+  if(liveChart){
+    const c=dynoCurveCache.mCurve;
+    liveChart.data.datasets[0].data=c.map((p,i)=>i<=idx?rawP(p.hp):null);
+    liveChart.data.datasets[1].data=c.map((p,i)=>i<=idx?rawT(p.tq):null);
+    liveChart.data.datasets[2].data=c.map((p,i)=>i===idx?rawP(p.hp):null);
+    liveChart.update('none');
+  }
+}
+
+// ── Tabs ──────────────────────────────────────────────────────────────────────
+function switchTab(t){
+  currentTab=t;
+  const tabs=['engine','custom','tune','aero','drag','gears','dyno','saves'];
+  document.querySelectorAll('.tab-btn').forEach((b,i)=>b.classList.toggle('on',tabs[i]===t));
+  document.querySelectorAll('.tab-panel').forEach(p=>p.classList.toggle('on',p.id==='tab-'+t));
+  if(t==='drag')calcDrag();
+  if(t==='gears'){calcGears();calcPTW();}
+  if(t==='dyno'&&dynoCurveCache){drawStaticDyno(dynoCurveCache.sCurve,dynoCurveCache.mCurve);initLiveDyno(dynoCurveCache.mCurve,dynoCurveCache.eng);}
+  if(t==='saves')renderSaveSlots();
+}
+
+// ── Settings ──────────────────────────────────────────────────────────────────
+function setUnits(m){unitMode=m;document.getElementById('btn-met').classList.toggle('on',m==='metric');document.getElementById('btn-imp').classList.toggle('on',m==='imperial');renderFI();updateResults();}
+function setFuel(m){fuelMode=m;document.getElementById('btn-efi').classList.toggle('on',m==='efi');document.getElementById('btn-carb').classList.toggle('on',m==='carb');buildTuneSliders();updateResults();}
+
+function resetAll(){
+  fuelType='95';fuelMode='efi';fiUnits=[];tuneVals={};selMats={};selConfig='v8';throttlePct=0;customEngActive=false;customEng=null;selFrontAero='none';selRearAero='none';selTyre='street';
+  if(document.getElementById('throttle-sl'))document.getElementById('throttle-sl').value=0;
+  document.getElementById('btn-efi').classList.add('on');document.getElementById('btn-carb').classList.remove('on');
+  document.getElementById('ce-bore').value=87;document.getElementById('ce-stroke').value=84;document.getElementById('ce-cr').value=10.5;document.getElementById('ce-redline').value=7500;document.getElementById('ce-name').value='';
+  buildFuelPills();buildConfigGrid();renderFI();buildTuneSliders();calcDisp();buildAeroLists();
+  const cd=CARS[selMake]?.[selModel];if(cd)selEng=cd.sEng;
+  loadEngines();updateResults();
+}
+
+// ── Init ──────────────────────────────────────────────────────────────────────
+function initMakes(){
+  const sel=document.getElementById('sel-make');
+  Object.keys(CARS).forEach(m=>{const o=document.createElement('option');o.value=m;o.textContent=m;sel.appendChild(o);});
+  sel.addEventListener('change',()=>{selMake=sel.value;updateModels();});
+  selMake=sel.value;updateModels();
+}
+
+function updateModels(silent){
+  const sel=document.getElementById('sel-model');sel.innerHTML='';
+  Object.keys(CARS[selMake]||{}).forEach(m=>{const o=document.createElement('option');o.value=m;o.textContent=m;sel.appendChild(o);});
+  if(sel._l)sel.removeEventListener('change',sel._l);
+  sel._l=()=>{selModel=sel.value;selEng=null;loadEngines();};
+  sel.addEventListener('change',sel._l);
+  if(!silent){selModel=sel.value;selEng=null;loadEngines();}
+}
+
+function loadEngines(){
+  const cd=CARS[selMake]?.[selModel];if(!cd)return;
+  if(!selEng)selEng=cd.sEng;
+  const tabs=document.getElementById('cat-tabs');tabs.innerHTML='';
+  Object.keys(ENGINES).forEach(cat=>{const t=document.createElement('button');t.className='ctab'+(cat===activeCat?' on':'');t.textContent=cat;t.onclick=()=>{activeCat=cat;loadEngines();};tabs.appendChild(t);});
+  const list=document.getElementById('eng-list');list.innerHTML='';
+  (ENGINES[activeCat]||[]).forEach(e=>{
+    const btn=document.createElement('button');btn.className='eng-btn'+(selEng===e.id?' on':'');
+    const ps=unitMode==='metric'?`${Math.round(e.hp*0.7457)} kW · ${e.tq} Nm`:`${e.hp} hp · ${Math.round(e.tq*0.7376)} lb-ft`;
+    btn.innerHTML=`<div class="eng-name">${e.name}</div><div class="eng-sub">${ps} · ${e.disp}</div><span class="etag t-${e.tag}">${TAG[e.tag]||e.tag}</span><div class="eng-sub" style="margin-top:2px;font-style:italic">${e.note}</div>`;
+    btn.onclick=()=>{selEng=e.id;customEngActive=false;loadEngines();buildTuneSliders();loadMaterials();updateResults();};
+    list.appendChild(btn);
+  });
+  document.getElementById('eng-sec').style.display='block';
+  document.getElementById('fi-sec').style.display='block';
+  buildTuneSliders();loadMaterials();updateResults();
+}
+
+function askClaude(){
+  const eng=findEng(selEng);const mb=getMatBonus();const tb=getTuneBonus();const fib=getFIBonus();const fb=getFuelBonus();
+  const mHp=eng.hp+mb.hp+tb+fib.hp+fb+(fuelMode==='carb'?-12:0);
+  const fiDesc=fiUnits.length?fiUnits.map(u=>{const pool=u.type==='turbo'?TURBO_SIZES:SC_SIZES;return(pool.find(x=>x.id===u.selectedId)||pool[0]).name;}).join(' + '):'none';
+  const fuelLbl=FUEL_TYPES.find(x=>x.id===fuelType)?.lbl||fuelType;
+  const fa=FRONT_AERO.find(a=>a.id===selFrontAero)||FRONT_AERO[0];
+  const ra=REAR_AERO.find(a=>a.id===selRearAero)||REAR_AERO[0];
+  const ty=TYRES.find(t=>t.id===selTyre)||TYRES[0];
+  sendPrompt(`I've built a ${selMake} ${selModel} with a ${eng.name} (${eng.hp}hp stock). FI: ${fiDesc}. Fuel: ${fuelLbl}. Aero: ${fa.name} front + ${ra.name} rear (${fa.downforce+ra.downforce}kg total DF). Tyres: ${ty.name}. Estimated: ${mHp}hp. What should I know — reliability, limitations, real-world performance?`);
+}
+
+buildFuelPills();buildConfigGrid();calcDisp();renderGearInputs();buildAeroLists();renderSaveSlots();initMakes();buildTuneSliders();
+</script>
+</body>
+</html>
